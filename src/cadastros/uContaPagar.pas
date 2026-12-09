@@ -14,7 +14,7 @@ procedure ExcluirContaPagar(Id: Integer);
 implementation
 
 uses
-  uConexao, uFormatacao, uLog;
+  uConexao, uFormatacao, uLog, uCampanha;
 
 function SQLContaPagar(const Filtro: string): string;
 begin
@@ -23,27 +23,37 @@ begin
     ' where t.fornecedor like ' + QuotedStr('%' + Filtro + '%') + ' order by t.id';
 end;
 
-function SalvarContaPagar(Id: Integer; Afornecedor: string; Avencimento: string; Avalor: string; Apago: string): Boolean;
+function ContaValida(const Afornecedor, Avencimento, Avalor, Apago: string; out Valor: Double): Boolean;
 var
-  sql: string;
+  venc: TDateTime;
 begin
-  Result := False;
-  if Afornecedor = '' then
-    Exit;
+  Valor := 0;
+  Result := (Trim(Afornecedor) <> '') and DataISOValida(Avencimento, venc) and
+    TryStrToFloat(Trim(Avalor), Valor) and (Valor > 0) and ((Apago = '0') or (Apago = '1'));
+end;
+
+function MontarSQLConta(Id: Integer; const Afornecedor, Avencimento, Apago: string; Valor: Double): string;
+begin
   if Id = 0 then
-    sql := 'insert into pagar(fornecedor,vencimento,valor,pago) values(' +
-      QuotedStr(Afornecedor) + ',' +
-      QuotedStr(Avencimento) + ',' +
-      NumeroSQL(StrToFloatDef(Avalor, 0)) + ',' +
-      QuotedStr(Apago) + ')'
+    Result := 'insert into pagar(fornecedor,vencimento,valor,pago) values(' +
+      QuotedStr(Afornecedor) + ',' + QuotedStr(Avencimento) + ',' +
+      NumeroSQL(Valor) + ',' + QuotedStr(Apago) + ')'
   else
-    sql := 'update pagar set ' +
-      'fornecedor=' + QuotedStr(Afornecedor) +
+    Result := 'update pagar set fornecedor=' + QuotedStr(Afornecedor) +
       ',vencimento=' + QuotedStr(Avencimento) +
-      ',valor=' + NumeroSQL(StrToFloatDef(Avalor, 0)) +
+      ',valor=' + NumeroSQL(Valor) +
       ',pago=' + QuotedStr(Apago) +
       ' where id=' + IntToStr(Id);
-  Executar(sql);
+end;
+
+function SalvarContaPagar(Id: Integer; Afornecedor: string; Avencimento: string; Avalor: string; Apago: string): Boolean;
+var
+  v: Double;
+begin
+  Result := False;
+  if not ContaValida(Afornecedor, Avencimento, Avalor, Apago, v) then
+    Exit;
+  Executar(MontarSQLConta(Id, Afornecedor, Avencimento, Apago, v));
   Registrar('gravacao em pagar');
   Result := True;
 end;

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General><MainUnit Value="0"/><Title Value="testes"/></General>
+    <RequiredPackages Count="2"><Item1><PackageName Value="SQLDBLaz"/></Item1><Item2><PackageName Value="LCL"/></Item2></RequiredPackages>
+    <Units Count="1"><Unit0><Filename Value="testes.lpr"/><IsPartOfProject Value="True"/></Unit0></Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target><Filename Value="testes"/></Target>
+    <SearchPaths><OtherUnitFiles Value="../src/cadastros;../src/comum;../src/estoque;../src/financeiro;../src/fiscal;../src/relatorios;../src/telas;../src/vendas"/><UnitOutputDirectory Value="lib"/></SearchPaths>
+    <Other><CustomOptions Value="-FD$Env(HOME)/lazarus/ld-classic-shim -XR/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"/></Other>
+  </CompilerOptions>
+</CONFIG>

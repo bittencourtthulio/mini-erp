@@ -5,20 +5,22 @@ unit uVendaCaixa;
 interface
 
 uses
-  SysUtils;
+  SysUtils, uCalculoPedido;
 
-function DescontoCaixa(const Forma: string; Subtotal: Double): Double;
+const
+  CLIENTE_CONSUMIDOR_FINAL = 6;
+
+// totais da venda de balcao: a regra oficial do pedido, para o consumidor final
+function TotaisCaixa(Subtotal: Double): TTotaisPedido;
 
 implementation
 
-// o caixa tem a sua própria regra de desconto
-function DescontoCaixa(const Forma: string; Subtotal: Double): Double;
+uses
+  uFuncoes;
+
+function TotaisCaixa(Subtotal: Double): TTotaisPedido;
 begin
-  Result := 0;
-  if (Forma = 'Pix') or (Forma = 'Dinheiro') then
-    Result := Round(Subtotal * 5) / 100;
-  if Subtotal > 800 then
-    Result := Result + 10;
+  Result := CalcularPedido(PegaTipo(CLIENTE_CONSUMIDOR_FINAL), PegaUF(CLIENTE_CONSUMIDOR_FINAL), Subtotal);
 end;
 
 end.

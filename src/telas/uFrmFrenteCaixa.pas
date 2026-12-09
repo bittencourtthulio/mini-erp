@@ -5,9 +5,12 @@ unit uFrmFrenteCaixa;
 interface
 
 uses
-  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType;
+  SysUtils, Classes, SQLDB, Forms, Controls, Dialogs, StdCtrls, ExtCtrls, Grids, Graphics, Types, LCLType, uCalculoPedido;
 
 type
+  TIntArray = array of Integer;
+  TDblArray = array of Double;
+
   TFrmFrenteCaixa = class(TForm)
     pnlTopo: TPanel;
     lblTitulo: TLabel;
@@ -39,6 +42,11 @@ type
     procedure btnFinalizarClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+  private
+    function QtdNoPedido(ProdutoId: Integer): Double;
+    function TotaisDaGrade: TTotaisPedido;
+    function LerItens(out Itens: TIntArray; out Qtds: TDblArray): Boolean;
+    procedure AdicionarLinha(ProdutoId: Integer; Qtd: Double);
   end;
 
 var
@@ -47,7 +55,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa;
+  uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa;
 
 {$R *.lfm}
 
@@ -71,19 +79,46 @@ begin
   cboFormaChange(nil);
 end;
 
-procedure TFrmFrenteCaixa.btnAddClick(Sender: TObject);
-var id, r: Integer; qtd: Double;
+// quantidade do produto ja lancada na grade
+function TFrmFrenteCaixa.QtdNoPedido(ProdutoId: Integer): Double;
+var i: Integer;
 begin
-  id := IdDoCombo(cboProduto);
-  qtd := StrToFloatDef(edtQtd.Text, 1);
+  Result := 0;
+  for i := 1 to grd.RowCount - 1 do
+    if StrToIntDef(grd.Cells[0, i], 0) = ProdutoId then
+      Result := Result + StrToFloatDef(grd.Cells[2, i], 0);
+end;
+
+procedure TFrmFrenteCaixa.AdicionarLinha(ProdutoId: Integer; Qtd: Double);
+var r: Integer; preco: Double;
+begin
+  preco := PrecoProduto(ProdutoId);
   r := grd.RowCount;
   grd.RowCount := r + 1;
   grd.FixedRows := 1;
-  grd.Cells[0, r] := IntToStr(id);
+  grd.Cells[0, r] := IntToStr(ProdutoId);
   grd.Cells[1, r] := cboProduto.Text;
-  grd.Cells[2, r] := FloatToStr(qtd);
-  grd.Cells[3, r] := FormatFloat('0.00', PrecoProduto(id));
-  grd.Cells[4, r] := FormatFloat('0.00', PrecoProduto(id) * qtd);
+  grd.Cells[2, r] := FloatToStr(Qtd);
+  grd.Cells[3, r] := FormatFloat('0.00', preco);
+  grd.Cells[4, r] := FormatFloat('0.00', preco * Qtd);
+end;
+
+procedure TFrmFrenteCaixa.btnAddClick(Sender: TObject);
+var id: Integer; qtd: Double;
+begin
+  id := IdDoCombo(cboProduto);
+  qtd := StrToFloatDef(Trim(edtQtd.Text), 0);
+  if (id <= 0) or (qtd <= 0) then
+  begin
+    ShowMessage('Informe o produto e uma quantidade maior que zero.');
+    Exit;
+  end;
+  if not TemEstoque(id, qtd + QtdNoPedido(id)) then
+  begin
+    ShowMessage('Estoque insuficiente: item nao adicionado.');
+    Exit;
+  end;
+  AdicionarLinha(id, qtd);
   cboFormaChange(nil);
 end;
 
@@ -99,41 +134,65 @@ begin
   cboFormaChange(nil);
 end;
 
-procedure TFrmFrenteCaixa.cboFormaChange(Sender: TObject);
+function TFrmFrenteCaixa.TotaisDaGrade: TTotaisPedido;
 var i: Integer; sub: Double;
 begin
   sub := 0;
   for i := 1 to grd.RowCount - 1 do
     sub := sub + StrToFloatDef(grd.Cells[4, i], 0);
-  gDesconto := DescontoCaixa(cboForma.Text, sub);
-  gTotal := sub - gDesconto;
-  lblTotal.Caption := Dinheiro(gTotal);
-  lblDesc.Caption := 'Desconto: ' + Dinheiro(gDesconto);
+  Result := TotaisCaixa(sub);
+end;
+
+procedure TFrmFrenteCaixa.cboFormaChange(Sender: TObject);
+var t: TTotaisPedido;
+begin
+  t := TotaisDaGrade;
+  lblTotal.Caption := Dinheiro(t.Total);
+  lblDesc.Caption := 'Desconto: ' + Dinheiro(t.Desconto);
+end;
+
+// le a grade; recusa quantidade invalida ou sem estoque
+function TFrmFrenteCaixa.LerItens(out Itens: TIntArray; out Qtds: TDblArray): Boolean;
+var i: Integer;
+begin
+  Result := False;
+  SetLength(Itens, grd.RowCount - 1);
+  SetLength(Qtds, grd.RowCount - 1);
+  for i := 1 to grd.RowCount - 1 do
+  begin
+    Itens[i - 1] := StrToIntDef(grd.Cells[0, i], 0);
+    Qtds[i - 1] := StrToFloatDef(grd.Cells[2, i], 0);
+    if (Itens[i - 1] <= 0) or (Qtds[i - 1] <= 0) then
+    begin
+      ShowMessage('Quantidade invalida na linha ' + IntToStr(i) + '.');
+      Exit;
+    end;
+    if not TemEstoque(Itens[i - 1], QtdNoPedido(Itens[i - 1])) then
+    begin
+      ShowMessage('Estoque insuficiente para ' + grd.Cells[1, i] + '.');
+      Exit;
+    end;
+  end;
+  Result := True;
 end;
 
 procedure TFrmFrenteCaixa.btnFinalizarClick(Sender: TObject);
 var
-  i: Integer; itens: array of Integer; qtds: array of Double;
+  itens: TIntArray; qtds: TDblArray; t: TTotaisPedido; pedido: Integer;
 begin
   if grd.RowCount < 2 then
   begin
     ShowMessage('Nenhum item na venda.');
     Exit;
   end;
-  SetLength(itens, grd.RowCount - 1);
-  SetLength(qtds, grd.RowCount - 1);
-  for i := 1 to grd.RowCount - 1 do
-  begin
-    itens[i - 1] := StrToInt(grd.Cells[0, i]);
-    qtds[i - 1] := StrToFloat(grd.Cells[2, i]);
-  end;
-  cboFormaChange(nil);
-  // cliente 6 = consumidor final (fixo)
-  GravarPedido(6, itens, qtds, gTotal + gDesconto, gDesconto, 0, 0, gTotal);
+  if not LerItens(itens, qtds) then
+    Exit;
+  t := TotaisDaGrade;
+  pedido := GravarPedido(CLIENTE_CONSUMIDOR_FINAL, itens, qtds, t.Subtotal, t.Desconto, t.Imposto, t.Frete, t.Total);
   Executar('update pedidos set forma_id=' + IntToStr(IdDoCombo(cboForma)) + ', vendedor_id=' +
-    IntToStr(IdDoCombo(cboVendedor)) + ' where id=' + IntToStr(gPedidoAtual));
+    IntToStr(IdDoCombo(cboVendedor)) + ' where id=' + IntToStr(pedido));
   btnLimparClick(nil);
-  lblDesc.Caption := 'Venda ' + IntToStr(gPedidoAtual) + ' registrada';
+  lblDesc.Caption := 'Venda ' + IntToStr(pedido) + ' registrada';
 end;
 
 procedure TFrmFrenteCaixa.btnVoltarClick(Sender: TObject);

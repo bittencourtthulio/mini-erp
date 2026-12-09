@@ -5,35 +5,18 @@ unit uRelClientes;
 interface
 
 uses
-  SysUtils, Classes, SQLDB;
+  SysUtils, Classes;
 
 procedure RelatorioClientes(Saida: TStrings);
 
 implementation
 
 uses
-  uConexao, uCliente;
+  uRelBase, uCliente;
 
 procedure RelatorioClientes(Saida: TStrings);
-var
-  q: TSQLQuery;
-  i: Integer;
-  Linha: string;
 begin
-  Saida.Add('CLIENTES');
-  q := Consultar(SQLClientes(''));
-  try
-    while not q.EOF do
-    begin
-      Linha := '';
-      for i := 0 to q.FieldCount - 1 do
-        Linha := Linha + q.Fields[i].AsString + ' | ';
-      Saida.Add(Linha);
-      q.Next;
-    end;
-  finally
-    q.Free;
-  end;
+  ListarConsulta(Saida, 'CLIENTES', SQLClientes(''));
 end;
 
 end.

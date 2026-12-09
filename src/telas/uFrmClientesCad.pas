@@ -39,14 +39,13 @@ var
 implementation
 
 uses
-  uConexao, uCliente, uGlobais;
+  uConexao, uCliente;
 
 {$R *.lfm}
 
 procedure TFrmClientesCad.FormShow(Sender: TObject);
 var q: TSQLQuery;
 begin
-  gClienteAtual := FId;
   edtNome.Text := ''; edtDoc.Text := ''; edtUF.Text := '';
   edtTipo.Text := 'C'; edtLimite.Text := '1000';
   if FId > 0 then
@@ -63,9 +62,25 @@ begin
 end;
 
 procedure TFrmClientesCad.btnSalvarClick(Sender: TObject);
+var limite: Double;
 begin
-  if SalvarCliente(gClienteAtual, edtNome.Text, edtDoc.Text, edtUF.Text, edtTipo.Text, StrToFloatDef(edtLimite.Text, 0)) then
-    ShowMessage('Cliente salvo com sucesso!');
+  if Trim(edtNome.Text) = '' then
+  begin
+    ShowMessage('Informe o nome do cliente.');
+    Exit;
+  end;
+  limite := StrToFloatDef(Trim(edtLimite.Text), -1);
+  if limite < 0 then
+  begin
+    ShowMessage('Limite invalido: informe um valor igual ou maior que zero.');
+    Exit;
+  end;
+  if not SalvarCliente(FId, Trim(edtNome.Text), edtDoc.Text, edtUF.Text, edtTipo.Text, limite) then
+  begin
+    ShowMessage('Nao foi possivel salvar o cliente.');
+    Exit;
+  end;
+  ShowMessage('Cliente salvo com sucesso!');
   Close;
 end;
 

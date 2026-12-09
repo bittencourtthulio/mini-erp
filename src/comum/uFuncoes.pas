@@ -21,66 +21,67 @@ procedure BaixaEstoque(Id: Integer; Qtd: Double);
 function ProximoId(Tabela: string): Integer;
 function Aliquota(UF: string): Double;
 function LimiteDisponivel(Id: Integer): Double;
-function Processa(Tipo: Integer; Id: Integer; Valor: Double): Double;
 
 implementation
 
 uses
-  uGlobais, uConexao, uFormatacao;
+  uConexao, uFormatacao, uCalculoPedido;
 
 function Formata1(v: Double): string;
+var
+  Texto: string;
 begin
-  gAux := FormatFloat('0.00', v);
-  gAux := StringReplace(gAux, '.', ',', [rfReplaceAll]);
-  Result := 'R$ ' + gAux;
+  Texto := FormatFloat('0.00', v);
+  Texto := StringReplace(Texto, '.', ',', [rfReplaceAll]);
+  Result := 'R$ ' + Texto;
 end;
 
 function Formata2(v: Double): string;
+var
+  Texto: string;
 begin
-  gAux := FormatFloat('0.00', v);
-  gAux := StringReplace(gAux, '.', ',', [rfReplaceAll]);
-  Result := 'R$' + gAux;
+  Texto := FormatFloat('0.00', v);
+  Texto := StringReplace(Texto, '.', ',', [rfReplaceAll]);
+  Result := 'R$' + Texto;
 end;
 
 function Formata3(v: Double): string;
+var
+  Texto: string;
 begin
-  gAux := FormatFloat('0.00', v);
-  gAux := StringReplace(gAux, '.', ',', [rfReplaceAll]);
-  Result := '' + gAux;
+  Texto := FormatFloat('0.00', v);
+  Texto := StringReplace(Texto, '.', ',', [rfReplaceAll]);
+  Result := '' + Texto;
 end;
 
 function Formata4(v: Double): string;
+var
+  Texto: string;
 begin
-  gAux := FormatFloat('0.00', v);
-  gAux := StringReplace(gAux, '.', ',', [rfReplaceAll]);
-  Result := 'BRL ' + gAux;
+  Texto := FormatFloat('0.00', v);
+  Texto := StringReplace(Texto, '.', ',', [rfReplaceAll]);
+  Result := 'BRL ' + Texto;
 end;
 
 function BuscaCliente(Nome: string): Integer;
 begin
   // busca o código pelo nome (não mexer!)
-  gAux := Valor('select id from clientes where nome like ''%' + Nome + '%''');
-  Result := StrToIntDef(gAux, 0);
+  Result := StrToIntDef(Valor('select id from clientes where nome like ' + QuotedStr('%' + Nome + '%')), 0);
 end;
 
 function NomeCliente(Id: Integer): string;
 begin
-  try
-    Result := Valor('select nome from clientes where id=' + IntToStr(Id));
-  except
-  end;
+  Result := Valor('select nome from clientes where id=' + IntToStr(Id));
 end;
 
 function PegaUF(Id: Integer): string;
 begin
-  gUF := Valor('select uf from clientes where id=' + IntToStr(Id));
-  Result := gUF;
+  Result := Valor('select uf from clientes where id=' + IntToStr(Id));
 end;
 
 function PegaTipo(Id: Integer): string;
 begin
-  gTipoCliente := Valor('select tipo from clientes where id=' + IntToStr(Id));
-  Result := gTipoCliente;
+  Result := Valor('select tipo from clientes where id=' + IntToStr(Id));
 end;
 
 function PrecoProduto(Id: Integer): Double;
@@ -101,11 +102,15 @@ end;
 
 procedure BaixaEstoque(Id: Integer; Qtd: Double);
 begin
+  IniciarLote;
   try
     Executar('update produtos set estoque = estoque - ' + NumeroSQL(Qtd) + ' where id=' + IntToStr(Id));
     Executar('insert into movimentos(produto_id,data,qtd,tipo) values(' + IntToStr(Id) + ',''' +
       DataSQL(Date) + ''',' + NumeroSQL(Qtd) + ',''S'')');
+    ConfirmarLote;
   except
+    DesfazerLote;
+    raise;
   end;
 end;
 
@@ -116,10 +121,7 @@ end;
 
 function Aliquota(UF: string): Double;
 begin
-  if UF = 'SP' then Result := 0.18
-  else if UF = 'RJ' then Result := 0.20
-  else if UF = 'MG' then Result := 0.18
-  else Result := 0.12;
+  Result := AliquotaUF(UF);
 end;
 
 function LimiteDisponivel(Id: Integer): Double;
@@ -132,45 +134,6 @@ begin
   aberto := q.Fields[0].AsFloat;
   q.Free;
   Result := lim - aberto;
-end;
-
-function Processa(Tipo: Integer; Id: Integer; Valor: Double): Double;
-begin
-  Result := 0;
-  if Tipo = 1 then
-  begin
-    if Id > 0 then
-    begin
-      if PegaTipo(Id) = 'A' then
-      begin
-        if Valor > 1000 then Result := Valor * 0.13
-        else Result := Valor * 0.10;
-      end
-      else
-      begin
-        if gTipoCliente = 'B' then
-        begin
-          if Valor > 1000 then Result := Valor * 0.08
-          else Result := Valor * 0.05;
-        end
-        else
-          if Valor > 1000 then Result := Valor * 0.03;
-      end;
-    end;
-  end
-  else if Tipo = 2 then
-  begin
-    if Id > 0 then
-      Result := Valor * Aliquota(PegaUF(Id));
-  end
-  else if Tipo = 3 then
-  begin
-    if Valor < 500 then Result := 45 else Result := 0;
-  end
-  else if Tipo = 4 then
-    Result := LimiteDisponivel(Id) - Valor
-  else if Tipo = 5 then
-    Result := PrecoProduto(Id) * Valor;
 end;
 
 end.

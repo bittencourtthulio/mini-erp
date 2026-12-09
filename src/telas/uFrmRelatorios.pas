@@ -26,6 +26,8 @@ type
     FDados: TDadosRelatorio;
     FAtual: Integer;
     function TopoDoItem(Indice: Integer): Integer;
+    procedure DesenharTituloGrupo(Indice, Y: Integer);
+    procedure DesenharItem(Indice, Y: Integer);
   public
     procedure Abrir(Indice: Integer);
     property Dados: TDadosRelatorio read FDados;
@@ -59,39 +61,52 @@ begin
   end;
 end;
 
+// titulo do grupo, quando o item abre um grupo novo
+procedure TFrmRelatorios.DesenharTituloGrupo(Indice, Y: Integer);
+begin
+  if (Indice > 0) and (GrupoRelatorio(Indice) = GrupoRelatorio(Indice - 1)) then
+    Exit;
+  with pbCatalogo.Canvas do
+  begin
+    Font.Height := -12;
+    Font.Style := [];
+    Font.Color := $007D7566;
+    TextOut(14, Y - 22, GrupoRelatorio(Indice));
+  end;
+end;
+
+procedure TFrmRelatorios.DesenharItem(Indice, Y: Integer);
+begin
+  with pbCatalogo.Canvas do
+  begin
+    if Indice = FAtual then
+    begin
+      Brush.Style := bsSolid;
+      Brush.Color := clWhite;
+      FillRect(0, Y, pbCatalogo.Width, Y + ALT_ITEM);
+      Brush.Color := $001CA6EA;
+      FillRect(0, Y, 4, Y + ALT_ITEM);
+      Brush.Style := bsClear;
+      Font.Style := [fsBold];
+    end
+    else
+      Font.Style := [];
+    Font.Height := -14;
+    Font.Color := $002C261B;
+    TextOut(14, Y + 6, NomeRelatorio(Indice));
+  end;
+end;
+
 procedure TFrmRelatorios.pbCatalogoPaint(Sender: TObject);
 var
   i, Y: Integer;
 begin
-  with pbCatalogo.Canvas do
+  for i := 0 to QuantidadeRelatorios - 1 do
   begin
-    for i := 0 to QuantidadeRelatorios - 1 do
-    begin
-      Y := TopoDoItem(i);
-      Brush.Style := bsClear;
-      if (i = 0) or (GrupoRelatorio(i) <> GrupoRelatorio(i - 1)) then
-      begin
-        Font.Height := -12;
-        Font.Style := [];
-        Font.Color := $007D7566;
-        TextOut(14, Y - 22, GrupoRelatorio(i));
-      end;
-      if i = FAtual then
-      begin
-        Brush.Style := bsSolid;
-        Brush.Color := clWhite;
-        FillRect(0, Y, pbCatalogo.Width, Y + ALT_ITEM);
-        Brush.Color := $001CA6EA;
-        FillRect(0, Y, 4, Y + ALT_ITEM);
-        Brush.Style := bsClear;
-        Font.Style := [fsBold];
-      end
-      else
-        Font.Style := [];
-      Font.Height := -14;
-      Font.Color := $002C261B;
-      TextOut(14, Y + 6, NomeRelatorio(i));
-    end;
+    Y := TopoDoItem(i);
+    pbCatalogo.Canvas.Brush.Style := bsClear;
+    DesenharTituloGrupo(i, Y);
+    DesenharItem(i, Y);
   end;
 end;
 

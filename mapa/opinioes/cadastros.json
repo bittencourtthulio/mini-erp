@@ -1,0 +1,3 @@
+[
+{"unit":"uFuncionario","gravidade":3,"problema":"Dados de partida (uBanco_Estrutura.pas:130-132) gravam senhas em texto puro ('1234', 'abc') e o MD5 só é aplicado ao gravar pelo cadastro; senha digitada com 32 caracteres hex minúsculos é gravada sem hash (exceção, nome e salário já resolvidos)"}
+]

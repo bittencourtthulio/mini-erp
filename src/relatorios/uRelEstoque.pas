@@ -5,35 +5,18 @@ unit uRelEstoque;
 interface
 
 uses
-  SysUtils, Classes, SQLDB;
+  SysUtils, Classes;
 
 procedure RelatorioEstoque(Saida: TStrings);
 
 implementation
 
 uses
-  uConexao, uReposicao;
+  uRelBase, uReposicao;
 
 procedure RelatorioEstoque(Saida: TStrings);
-var
-  q: TSQLQuery;
-  i: Integer;
-  Linha: string;
 begin
-  Saida.Add('REPOSICAO DE ESTOQUE');
-  q := Consultar(SQLRepor);
-  try
-    while not q.EOF do
-    begin
-      Linha := '';
-      for i := 0 to q.FieldCount - 1 do
-        Linha := Linha + q.Fields[i].AsString + ' | ';
-      Saida.Add(Linha);
-      q.Next;
-    end;
-  finally
-    q.Free;
-  end;
+  ListarConsulta(Saida, 'REPOSICAO DE ESTOQUE', SQLRepor);
 end;
 
 end.

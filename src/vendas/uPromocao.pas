@@ -7,18 +7,24 @@ interface
 uses
   SysUtils;
 
+// preco com a campanha (tabela campanhas) vigente do produto na data; sem campanha, o proprio preco
 function PrecoPromocional(ProdutoId: Integer; Preco: Double; Data: TDateTime): Double;
 
 implementation
 
+uses
+  uConexao, uFormatacao;
+
 function PrecoPromocional(ProdutoId: Integer; Preco: Double; Data: TDateTime): Double;
-var d, m, a: Word;
+var Desc: Double;
 begin
-  DecodeDate(Data, a, m, d);
-  Result := Preco;
-  if (m = 11) and (d >= 25) then
-    if ProdutoId = 3 then Result := Preco * 0.9
-    else if ProdutoId = 4 then Result := Preco - 20;
+  Desc := StrToFloatDef(Valor('select max(desconto) from campanhas where produto_id=' + IntToStr(ProdutoId) +
+    ' and inicio <= ' + QuotedStr(DataSQL(Data)) + ' and fim >= ' + QuotedStr(DataSQL(Data))), 0);
+  if Desc < 0 then
+    Desc := 0;
+  if Desc > 100 then
+    Desc := 100;
+  Result := Preco - Preco * Desc / 100;
 end;
 
 end.

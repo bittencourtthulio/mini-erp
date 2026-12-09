@@ -1,0 +1,81 @@
+itens na tela | C SP, subtotal exato 500 (sem frete) :: 2 x 250,00 = 500,00; 
+tela do pedido | C SP, subtotal exato 500 (sem frete) :: Subtotal: R$ 500,00 | Desconto: R$ 0,00 | Imposto:  R$ 90,00 | Frete:    R$ 0,00 | TOTAL:    R$ 590,00 | 
+pedido gravado no banco | C SP, subtotal exato 500 (sem frete) :: total 590,00
+financeiro (título a receber) | C SP, subtotal exato 500 (sem frete) :: valor 590,00
+estoque | C SP, subtotal exato 500 (sem frete) :: produto 3: 23; 
+limite de crédito | C SP, subtotal exato 500 (sem frete) :: disponível 99410,00
+nota fiscal | C SP, subtotal exato 500 (sem frete) :: 90,00
+orçamento | C SP, subtotal exato 500 (sem frete) :: total 590,00
+botão limpar | C SP, subtotal exato 500 (sem frete) :: itens depois de limpar: 0
+itens na tela | C SP, 475 (paga frete) :: 19 x 25,00 = 475,00; 
+tela do pedido | C SP, 475 (paga frete) :: Subtotal: R$ 475,00 | Desconto: R$ 0,00 | Imposto:  R$ 85,50 | Frete:    R$ 45,00 | TOTAL:    R$ 605,50 | 
+pedido gravado no banco | C SP, 475 (paga frete) :: total 605,50
+financeiro (título a receber) | C SP, 475 (paga frete) :: valor 605,50
+estoque | C SP, 475 (paga frete) :: produto 1: 381; 
+limite de crédito | C SP, 475 (paga frete) :: disponível 98804,50
+nota fiscal | C SP, 475 (paga frete) :: 85,50
+orçamento | C SP, 475 (paga frete) :: total 605,50
+botão limpar | C SP, 475 (paga frete) :: itens depois de limpar: 0
+itens na tela | A SP, subtotal exato 1000 (sem +3%) :: 4 x 250,00 = 1000,00; 
+tela do pedido | A SP, subtotal exato 1000 (sem +3%) :: Subtotal: R$ 1000,00 | Desconto: R$ 100,00 | Imposto:  R$ 162,00 | Frete:    R$ 0,00 | TOTAL:    R$ 1062,00 | 
+pedido gravado no banco | A SP, subtotal exato 1000 (sem +3%) :: total 1062,00
+financeiro (título a receber) | A SP, subtotal exato 1000 (sem +3%) :: valor 1062,00
+estoque | A SP, subtotal exato 1000 (sem +3%) :: produto 3: 19; 
+limite de crédito | A SP, subtotal exato 1000 (sem +3%) :: disponível 18938,00
+nota fiscal | A SP, subtotal exato 1000 (sem +3%) :: 162,00
+orçamento | A SP, subtotal exato 1000 (sem +3%) :: total 1062,00
+botão limpar | A SP, subtotal exato 1000 (sem +3%) :: itens depois de limpar: 0
+itens na tela | C SP, 1025 (+3% acima de 1000) :: 4 x 250,00 = 1000,00; 1 x 25,00 = 25,00; 
+tela do pedido | C SP, 1025 (+3% acima de 1000) :: Subtotal: R$ 1025,00 | Desconto: R$ 30,75 | Imposto:  R$ 178,96 | Frete:    R$ 0,00 | TOTAL:    R$ 1173,21 | 
+pedido gravado no banco | C SP, 1025 (+3% acima de 1000) :: total 1173,21
+financeiro (título a receber) | C SP, 1025 (+3% acima de 1000) :: valor 1173,21
+estoque | C SP, 1025 (+3% acima de 1000) :: produto 3: 15; produto 1: 380; 
+limite de crédito | C SP, 1025 (+3% acima de 1000) :: disponível 97631,29
+nota fiscal | C SP, 1025 (+3% acima de 1000) :: 178,96
+orçamento | C SP, 1025 (+3% acima de 1000) :: total 1173,21
+botão limpar | C SP, 1025 (+3% acima de 1000) :: itens depois de limpar: 0
+itens na tela | B RJ, 569,70 (trunca centavos) :: 3 x 189,90 = 569,70; 
+tela do pedido | B RJ, 569,70 (trunca centavos) :: Subtotal: R$ 569,70 | Desconto: R$ 28,48 | Imposto:  R$ 108,24 | Frete:    R$ 0,00 | TOTAL:    R$ 649,46 | 
+pedido gravado no banco | B RJ, 569,70 (trunca centavos) :: total 649,46
+financeiro (título a receber) | B RJ, 569,70 (trunca centavos) :: valor 649,46
+estoque | B RJ, 569,70 (trunca centavos) :: produto 2: 57; 
+limite de crédito | B RJ, 569,70 (trunca centavos) :: disponível 7350,54
+nota fiscal | B RJ, 569,70 (trunca centavos) :: 108,24
+orçamento | B RJ, 569,70 (trunca centavos) :: total 649,46
+botão limpar | B RJ, 569,70 (trunca centavos) :: itens depois de limpar: 0
+itens na tela | C MG, 329,90 (frete e sem desconto) :: 1 x 329,90 = 329,90; 
+tela do pedido | C MG, 329,90 (frete e sem desconto) :: Subtotal: R$ 329,90 | Desconto: R$ 0,00 | Imposto:  R$ 59,38 | Frete:    R$ 45,00 | TOTAL:    R$ 434,28 | 
+pedido gravado no banco | C MG, 329,90 (frete e sem desconto) :: total 434,28
+financeiro (título a receber) | C MG, 329,90 (frete e sem desconto) :: valor 434,28
+estoque | C MG, 329,90 (frete e sem desconto) :: produto 4: 39; 
+limite de crédito | C MG, 329,90 (frete e sem desconto) :: disponível 2178,56
+nota fiscal | C MG, 329,90 (frete e sem desconto) :: 59,38
+orçamento | C MG, 329,90 (frete e sem desconto) :: total 434,28
+botão limpar | C MG, 329,90 (frete e sem desconto) :: itens depois de limpar: 0
+itens na tela | A PR, 1139,40 (13% e imposto 12%) :: 6 x 189,90 = 1139,40; 
+tela do pedido | A PR, 1139,40 (13% e imposto 12%) :: Subtotal: R$ 1139,40 | Desconto: R$ 148,12 | Imposto:  R$ 118,95 | Frete:    R$ 0,00 | TOTAL:    R$ 1110,23 | 
+pedido gravado no banco | A PR, 1139,40 (13% e imposto 12%) :: total 1110,23
+financeiro (título a receber) | A PR, 1139,40 (13% e imposto 12%) :: valor 1110,23
+estoque | A PR, 1139,40 (13% e imposto 12%) :: produto 2: 51; 
+limite de crédito | A PR, 1139,40 (13% e imposto 12%) :: disponível 12055,16
+nota fiscal | A PR, 1139,40 (13% e imposto 12%) :: 118,95
+orçamento | A PR, 1139,40 (13% e imposto 12%) :: total 1110,23
+botão limpar | A PR, 1139,40 (13% e imposto 12%) :: itens depois de limpar: 0
+itens na tela | A RJ, 539,40 (sub >= 500, paga frete) :: 6 x 89,90 = 539,40; 
+tela do pedido | A RJ, 539,40 (sub >= 500, paga frete) :: Subtotal: R$ 539,40 | Desconto: R$ 53,94 | Imposto:  R$ 97,09 | Frete:    R$ 45,00 | TOTAL:    R$ 627,55 | 
+pedido gravado no banco | A RJ, 539,40 (sub >= 500, paga frete) :: total 627,55
+financeiro (título a receber) | A RJ, 539,40 (sub >= 500, paga frete) :: valor 627,55
+estoque | A RJ, 539,40 (sub >= 500, paga frete) :: produto 7: 12; 
+limite de crédito | A RJ, 539,40 (sub >= 500, paga frete) :: disponível 3949,57
+nota fiscal | A RJ, 539,40 (sub >= 500, paga frete) :: 97,09
+orçamento | A RJ, 539,40 (sub >= 500, paga frete) :: total 627,55
+botão limpar | A RJ, 539,40 (sub >= 500, paga frete) :: itens depois de limpar: 0
+relatório de vendas | depois dos 8 pedidos, linha 1 :: 37 | Condominio Jardim | R$ 627,55 | R$ 627,55
+relatório de vendas | depois dos 8 pedidos, linha 2 :: 36 | Casa das Tintas | R$ 1110,23 | R$ 1110,23
+relatório de vendas | depois dos 8 pedidos, linha 3 :: 35 | Oficina do Joao | R$ 434,28 | R$ 434,28
+relatório de vendas | depois dos 8 pedidos, linha 4 :: 34 | Mercado Boa Vista | R$ 649,46 | R$ 649,46
+relatório de vendas | depois dos 8 pedidos, linha 5 :: 33 | Consumidor final | R$ 1173,21 | R$ 1173,21
+relatório de vendas | depois dos 8 pedidos, linha 6 :: 32 | Construtora Horizonte | R$ 1062,00 | R$ 1062,00
+relatório de vendas | depois dos 8 pedidos, linha 7 :: 31 | Consumidor final | R$ 605,50 | R$ 605,50
+relatório de vendas | depois dos 8 pedidos, linha 8 :: 30 | Consumidor final | R$ 590,00 | R$ 590,00
+comissão do vendedor | depois dos 8 pedidos :: 133,50

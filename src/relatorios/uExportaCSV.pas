@@ -19,20 +19,20 @@ var q: TSQLQuery; sl: TStringList; i: Integer; s: string;
 begin
   sl := TStringList.Create;
   q := Consultar(SQL);
-  while not q.EOF do
-  begin
-    s := '';
-    for i := 0 to q.FieldCount - 1 do
-      s := s + q.Fields[i].AsString + ';';
-    sl.Add(s);
-    q.Next;
-  end;
   try
+    while not q.EOF do
+    begin
+      s := '';
+      for i := 0 to q.FieldCount - 1 do
+        s := s + q.Fields[i].AsString + ';';
+      sl.Add(s);
+      q.Next;
+    end;
     sl.SaveToFile(PastaDados + Arquivo);
-  except
+  finally
+    q.Free;
+    sl.Free;
   end;
-  q.Free;
-  sl.Free;
 end;
 
 end.

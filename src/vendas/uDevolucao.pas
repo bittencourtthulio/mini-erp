@@ -13,17 +13,36 @@ function SQLDevolucoes: string;
 implementation
 
 uses
-  uGlobais, uConexao, uFormatacao;
+  uConexao, uFormatacao;
+
+// confere que o produto foi vendido no pedido e que a soma devolvida nao passa do vendido
+procedure ValidarDevolucao(PedidoId, ProdutoId: Integer; Qtd: Double);
+var Vendido, Devolvido: Double;
+begin
+  if Qtd <= 0 then
+    raise Exception.Create('Quantidade deve ser maior que zero.');
+  Vendido := StrToFloatDef(Valor('select sum(qtd) from itens where pedido_id=' + IntToStr(PedidoId) +
+    ' and produto_id=' + IntToStr(ProdutoId)), 0);
+  if Vendido <= 0 then
+    raise Exception.Create('Produto nao foi vendido nesse pedido.');
+  Devolvido := StrToFloatDef(Valor('select sum(qtd) from devolucoes where pedido_id=' + IntToStr(PedidoId) +
+    ' and produto_id=' + IntToStr(ProdutoId)), 0);
+  if Devolvido + Qtd > Vendido then
+    raise Exception.Create('Quantidade devolvida maior que a vendida no pedido.');
+end;
 
 procedure Devolver(PedidoId, ProdutoId, MotivoId: Integer; Qtd: Double);
 begin
-  // não confere se o produto foi vendido nesse pedido
+  ValidarDevolucao(PedidoId, ProdutoId, Qtd);
+  IniciarLote;
   try
     Executar('insert into devolucoes(pedido_id,produto_id,motivo_id,data,qtd) values(' + IntToStr(PedidoId) + ',' +
-      IntToStr(ProdutoId) + ',' + IntToStr(MotivoId) + ',''' + DataSQL(Date) + ''',' + NumeroSQL(Qtd) + ')');
+      IntToStr(ProdutoId) + ',' + IntToStr(MotivoId) + ',' + QuotedStr(DataSQL(Date)) + ',' + NumeroSQL(Qtd) + ')');
     Executar('update produtos set estoque = estoque + ' + NumeroSQL(Qtd) + ' where id=' + IntToStr(ProdutoId));
-    gFlag := True;
+    ConfirmarLote;
   except
+    DesfazerLote;
+    raise;
   end;
 end;
 

@@ -1,0 +1,3 @@
+[
+{"unit":"uNotaFiscal","gravidade":2,"problema":"CFOPVenda ainda recebe UF de origem fixa no código (constante UF_EMITENTE = 'SP') em vez da UF do emitente vinda do cadastro"}
+]

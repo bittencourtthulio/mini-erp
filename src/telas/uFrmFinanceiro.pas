@@ -47,15 +47,26 @@ begin
   mem.Lines.Text := 'Saldo previsto: ' + Dinheiro(SaldoPrevisto);
 end;
 
+// data no formato aaaa-mm-dd da grade
+function DataDaGrade(const S: string; out Data: TDateTime): Boolean;
+begin
+  Result := TryEncodeDate(StrToIntDef(Copy(S, 1, 4), 0), StrToIntDef(Copy(S, 6, 2), 0),
+    StrToIntDef(Copy(S, 9, 2), 0), Data);
+end;
+
 procedure TFrmFinanceiro.btnReceberClick(Sender: TObject);
-var id: Integer; v: Double; venc: string;
+var id: Integer; v: Double; venc: TDateTime;
 begin
   if grdReceber.Row < 1 then Exit;
-  id := StrToInt(grdReceber.Cells[0, grdReceber.Row]);
-  venc := grdReceber.Cells[2, grdReceber.Row];
+  id := StrToIntDef(grdReceber.Cells[0, grdReceber.Row], 0);
   v := StrToFloatDef(grdReceber.Cells[3, grdReceber.Row], 0);
-  v := ValorComJuros(v, EncodeDate(StrToInt(Copy(venc, 1, 4)), StrToInt(Copy(venc, 6, 2)), StrToInt(Copy(venc, 9, 2))), Date);
-  BaixarTitulo(id);
+  if not DataDaGrade(grdReceber.Cells[2, grdReceber.Row], venc) or (id <= 0) or (v <= 0) then
+  begin
+    ShowMessage('Titulo invalido: confira vencimento e valor.');
+    Exit;
+  end;
+  v := ValorComJuros(v, venc, Date);
+  BaixarTitulo(id, v);
   FormShow(nil);
   mem.Lines.Add('Recebido ' + Dinheiro(v) + ' | boleto ' + LinhaBoleto(id, v));
 end;

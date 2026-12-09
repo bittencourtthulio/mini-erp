@@ -1,0 +1,6 @@
+{
+  "empresas": [
+    { "id": "serrana", "nome": "Ferragens Serrana (fictícia)" },
+    { "id": "praia", "nome": "Materiais da Praia (fictícia)" }
+  ]
+}

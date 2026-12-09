@@ -2,21 +2,12 @@ unit uICMS;
 
 {$mode delphi}{$H+}
 
+// Sem regras proprias: a aliquota por UF e unica e mora em uCalculoPedido (AliquotaUF).
+// A antiga AliquotaInterestadual (12/7%) duplicava a regra e nao era usada; foi removida.
+// Esta unit pode sair do projeto (erp.lpi) quando conveniente.
+
 interface
 
-uses
-  SysUtils;
-
-function AliquotaInterestadual(const UF: string): Double;
-
 implementation
-
-function AliquotaInterestadual(const UF: string): Double;
-begin
-  if (UF = 'SP') or (UF = 'RJ') or (UF = 'MG') or (UF = 'PR') or (UF = 'RS') or (UF = 'SC') then
-    Result := 0.12
-  else
-    Result := 0.07;
-end;
 
 end.

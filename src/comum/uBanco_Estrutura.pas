@@ -12,9 +12,9 @@ procedure CriarBanco;
 implementation
 
 uses
-  uConexao;
+  uConexao, uBanco_Dados, uBanco_Dados2;
 
-procedure CriarBanco;
+procedure CriarTabelas1;
 begin
   Executar('create table clientes(id integer primary key, nome text, documento text, uf text, tipo text, limite real)');
   Executar('create table pedidos(id integer primary key, cliente_id integer, data text, subtotal real, desconto ' +
@@ -38,6 +38,10 @@ begin
   Executar('create table formas_pagamento(id integer primary key, nome text, taxa real)');
   Executar('create table condicoes(id integer primary key, nome text, parcelas real, dias real)');
   Executar('create table cidades(id integer primary key, nome text, uf text)');
+end;
+
+procedure CriarTabelas2;
+begin
   Executar('create table bancos(id integer primary key, nome text, agencia text, conta text)');
   Executar('create table lojas(id integer primary key, nome text, cidade_id integer, documento text)');
   Executar('create table caixas(id integer primary key, nome text, loja_id integer, situacao text)');
@@ -48,6 +52,10 @@ begin
   Executar('create table tabelas_preco(id integer primary key, nome text, ajuste real)');
   Executar('create table motivos(id integer primary key, nome text)');
   Executar('create table pagar(id integer primary key, fornecedor text, vencimento text, valor real, pago text)');
+end;
+
+procedure CriarCadastros1;
+begin
   Executar('insert into clientes values(1,''Construtora Horizonte'',''11222333000144'',''SP'',''A'',20000)');
   Executar('insert into clientes values(2,''Mercado Boa Vista'',''22333444000155'',''RJ'',''B'',8000)');
   Executar('insert into clientes values(3,''Oficina do Joao'',''33444555000166'',''MG'',''C'',3000)');
@@ -70,6 +78,10 @@ begin
     'ueira jardim 30m'',89.9,18,4,52.0,''7890000000007'',3,5)');
   Executar('insert into fornecedores(nome,documento,telefone,email) values(''Atacado Central'',''10111222000133'',''1' +
     '133334444'',''vendas@atacadocentral.exemplo'')');
+end;
+
+procedure CriarCadastros2;
+begin
   Executar('insert into fornecedores(nome,documento,telefone,email) values(''Distribuidora Norte'',''20111222000144' +
     ''',''2122223333'',''pedidos@dnorte.exemplo'')');
   Executar('insert into fornecedores(nome,documento,telefone,email) values(''Metalúrgica Aliança'',''30111222000155' +
@@ -92,6 +104,10 @@ begin
   Executar('insert into unidades(nome,descricao) values(''UN'',''Unidade'')');
   Executar('insert into unidades(nome,descricao) values(''CX'',''Caixa'')');
   Executar('insert into unidades(nome,descricao) values(''KG'',''Quilo'')');
+end;
+
+procedure CriarCadastros3;
+begin
   Executar('insert into unidades(nome,descricao) values(''MT'',''Metro'')');
   Executar('insert into formas_pagamento(nome,taxa) values(''Boleto'',1.2)');
   Executar('insert into formas_pagamento(nome,taxa) values(''Pix'',0)');
@@ -114,6 +130,10 @@ begin
   Executar('insert into funcionarios(nome,cargo,salario,admissao,senha) values(''Davi Rocha'',''Balconista'',2200,''2022-03-01'',''1234'')');
   Executar('insert into funcionarios(nome,cargo,salario,admissao,senha) values(''Elisa Prado'',''Caixa'',2350,''2023-08-15'',''1234'')');
   Executar('insert into funcionarios(nome,cargo,salario,admissao,senha) values(''Fabio Melo'',''Estoquista'',2100,''2024-01-10'',''abc'')');
+end;
+
+procedure CriarCadastros4;
+begin
   Executar('insert into centros_custo(nome) values(''Loja'')');
   Executar('insert into centros_custo(nome) values(''Logística'')');
   Executar('insert into centros_custo(nome) values(''Administrativo'')');
@@ -132,180 +152,25 @@ begin
   Executar('insert into compras(fornecedor_id,produto_id,data,qtd,custo) values(3,3,''2026-11-02'',15,158.0)');
   Executar('insert into compras(fornecedor_id,produto_id,data,qtd,custo) values(1,4,''2026-11-20'',20,241.0)');
   Executar('insert into devolucoes(pedido_id,produto_id,motivo_id,data,qtd) values(1,3,1,''2026-11-06'',1)');
-  Executar('insert into pedidos values(1,1,''2026-09-02'',275.00,27.50,44.55,45.00,337.05,''FECHADO'',2,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(1,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-09-02'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(1,3,1,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-09-02'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(1,''2026-09-28'',337.05,1)');
-  Executar('insert into pedidos values(2,2,''2026-09-05'',759.60,37.98,144.32,0.00,865.94,''FECHADO'',3,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(2,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-09-05'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(2,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-09-05'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(2,''2026-09-28'',865.94,1)');
-  Executar('insert into pedidos values(3,3,''2026-09-08'',775.00,0.00,139.50,0.00,914.50,''FECHADO'',1,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(3,3,3,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-09-08'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(3,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-09-08'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(3,''2026-09-28'',914.50,1)');
-  Executar('insert into pedidos values(4,4,''2026-09-11'',396.56,39.65,42.82,45.00,444.73,''FECHADO'',2,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(4,4,1,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-09-11'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(4,6,2,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-09-11'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(4,''2026-09-28'',444.73,1)');
-  Executar('insert into pedidos values(5,5,''2026-09-14'',239.97,23.99,43.19,45.00,304.17,''FECHADO'',3,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(5,5,2,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-09-14'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(5,5,1,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-09-14'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(5,''2026-09-28'',304.17,1)');
-  Executar('insert into pedidos values(6,3,''2026-09-17'',759.79,0.00,136.76,0.00,896.55,''FECHADO'',1,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(6,6,3,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-09-17'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(6,4,2,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-09-17'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(6,''2026-09-28'',896.55,1)');
-  Executar('insert into pedidos values(7,1,''2026-09-20'',275.00,27.50,44.55,45.00,337.05,''FECHADO'',2,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(7,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-09-20'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(7,3,1,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-09-20'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(7,''2026-09-28'',337.05,1)');
-  Executar('insert into pedidos values(8,4,''2026-09-23'',759.60,75.96,82.03,0.00,765.67,''FECHADO'',3,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(8,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-09-23'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(8,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-09-23'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(8,''2026-09-28'',765.67,1)');
-  Executar('insert into pedidos values(9,1,''2026-10-02'',775.00,77.50,125.55,0.00,823.05,''FECHADO'',1,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(9,3,3,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-10-02'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(9,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-10-02'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(9,''2026-10-28'',823.05,1)');
-  Executar('insert into pedidos values(10,2,''2026-10-05'',396.56,19.82,75.34,45.00,497.08,''FECHADO'',2,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(10,4,1,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-10-05'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(10,6,2,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-10-05'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(10,''2026-10-28'',497.08,1)');
-  Executar('insert into pedidos values(11,3,''2026-10-08'',239.97,0.00,43.19,45.00,328.16,''FECHADO'',3,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(11,5,2,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-10-08'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(11,5,1,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-10-08'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(11,''2026-10-28'',328.16,1)');
-  Executar('insert into pedidos values(12,4,''2026-10-11'',759.79,75.97,82.05,0.00,765.87,''FECHADO'',1,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(12,6,3,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-10-11'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(12,4,2,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-10-11'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(12,''2026-10-28'',765.87,1)');
-  Executar('insert into pedidos values(13,5,''2026-10-14'',275.00,27.50,49.50,45.00,342.00,''FECHADO'',2,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(13,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-10-14'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(13,3,1,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-10-14'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(13,''2026-10-28'',342.00,1)');
-  Executar('insert into pedidos values(14,3,''2026-10-17'',759.60,0.00,136.72,0.00,896.32,''FECHADO'',3,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(14,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-10-17'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(14,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-10-17'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(14,''2026-10-28'',896.32,1)');
-  Executar('insert into pedidos values(15,1,''2026-10-20'',775.00,77.50,125.55,0.00,823.05,''FECHADO'',1,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(15,3,3,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-10-20'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(15,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-10-20'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(15,''2026-10-28'',823.05,1)');
-  Executar('insert into pedidos values(16,4,''2026-10-23'',396.56,39.65,42.82,45.00,444.73,''FECHADO'',2,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(16,4,1,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-10-23'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(16,6,2,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-10-23'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(16,''2026-10-28'',444.73,1)');
-  Executar('insert into pedidos values(17,1,''2026-11-02'',239.97,23.99,38.87,45.00,299.85,''FECHADO'',3,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(17,5,2,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-11-02'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(17,5,1,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-11-02'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(17,''2026-11-28'',299.85,1)');
-  Executar('insert into pedidos values(18,2,''2026-11-05'',759.79,37.98,144.36,0.00,866.17,''FECHADO'',1,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(18,6,3,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-11-05'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(18,4,2,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-11-05'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(18,''2026-11-28'',866.17,1)');
-  Executar('insert into pedidos values(19,3,''2026-11-08'',275.00,0.00,49.50,45.00,369.50,''FECHADO'',2,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(19,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-11-08'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(19,3,1,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-11-08'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(19,''2026-11-28'',369.50,1)');
-  Executar('insert into pedidos values(20,4,''2026-11-11'',759.60,75.96,82.03,0.00,765.67,''FECHADO'',3,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(20,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-11-11'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(20,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-11-11'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(20,''2026-11-28'',765.67,1)');
-  Executar('insert into pedidos values(21,5,''2026-11-14'',775.00,77.50,139.50,0.00,837.00,''FECHADO'',1,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(21,3,3,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-11-14'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(21,1,1,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-11-14'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(21,''2026-11-28'',837.00,1)');
-  Executar('insert into pedidos values(22,3,''2026-11-17'',396.56,0.00,71.38,45.00,512.94,''FECHADO'',2,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(22,4,1,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-11-17'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(22,6,2,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-11-17'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(22,''2026-11-28'',512.94,1)');
-  Executar('insert into pedidos values(23,1,''2026-11-20'',239.97,23.99,38.87,45.00,299.85,''FECHADO'',3,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(23,5,2,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-11-20'',2,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(23,5,1,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-11-20'',1,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(23,''2026-11-28'',299.85,1)');
-  Executar('insert into pedidos values(24,4,''2026-11-23'',759.79,75.97,82.05,0.00,765.87,''FECHADO'',1,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(24,6,3,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-11-23'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(24,4,2,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-11-23'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(24,''2026-11-28'',765.87,1)');
-  Executar('insert into pedidos values(25,1,''2026-11-03'',1379.80,179.37,216.07,0.00,1416.50,''FECHADO'',2,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(25,3,4,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-11-03'',4,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(25,2,2,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-11-03'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(25,''2026-11-28'',1416.50,1)');
-  Executar('insert into pedidos values(26,2,''2026-11-10'',1000.00,50.00,190.00,0.00,1140.00,''FECHADO'',3,3)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(26,3,4,250.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(3,''2026-11-10'',4,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(26,''2026-11-28'',1140.00,1)');
-  Executar('insert into pedidos values(27,3,''2026-11-18'',289.97,0.00,52.19,45.00,387.16,''FECHADO'',1,4)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(27,5,3,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-11-18'',3,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(27,1,2,25.0)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(1,''2026-11-18'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(27,''2026-11-28'',387.16,0)');
-  Executar('insert into pedidos values(28,4,''2026-11-25'',1882.81,244.76,196.56,0.00,1834.61,''FECHADO'',2,1)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(28,4,5,329.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(4,''2026-11-25'',5,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(28,6,7,33.33)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(6,''2026-11-25'',7,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(28,''2026-11-28'',1834.61,0)');
-  Executar('insert into pedidos values(29,5,''2026-12-01'',349.88,34.98,62.98,45.00,422.88,''FECHADO'',3,2)');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(29,2,1,189.9)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(2,''2026-12-01'',1,''S'')');
-  Executar('insert into itens(pedido_id,produto_id,qtd,preco) values(29,5,2,79.99)');
-  Executar('insert into movimentos(produto_id,data,qtd,tipo) values(5,''2026-12-01'',2,''S'')');
-  Executar('insert into receber(pedido_id,vencimento,valor,pago) values(29,''2026-12-28'',422.88,0)');
+end;
+
+procedure CriarPagar;
+begin
   Executar('insert into pagar(fornecedor,vencimento,valor,pago) values(''Atacado Central'',''2026-12-10'',1850.00,0)');
   Executar('insert into pagar(fornecedor,vencimento,valor,pago) values(''Distribuidora Norte'',''2026-12-20'',720.50,0)');
+end;
+
+procedure CriarBanco;
+begin
+  CriarTabelas1;
+  CriarTabelas2;
+  CriarCadastros1;
+  CriarCadastros2;
+  CriarCadastros3;
+  CriarCadastros4;
+  CriarDadosVendas;
+  CriarDadosVendas2;
+  CriarPagar;
 end;
 
 end.
