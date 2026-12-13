@@ -4,7 +4,7 @@
     <Version Value="12"/>
     <General><MainUnit Value="0"/><Title Value="Mini ERP"/><UseAppBundle Value="True"/></General>
     <RequiredPackages Count="2"><Item1><PackageName Value="SQLDBLaz"/></Item1><Item2><PackageName Value="LCL"/></Item2></RequiredPackages>
-    <Units Count="126">
+    <Units Count="127">
       <Unit0><Filename Value="erp.lpr"/><IsPartOfProject Value="True"/></Unit0>
       <Unit1><Filename Value="src/comum/uGlobais.pas"/><IsPartOfProject Value="True"/></Unit1>
       <Unit2><Filename Value="src/comum/uConfig.pas"/><IsPartOfProject Value="True"/></Unit2>
@@ -131,6 +131,7 @@
       <Unit123><Filename Value="src/relatorios/uRelCatalogo.pas"/><IsPartOfProject Value="True"/></Unit123>
       <Unit124><Filename Value="src/relatorios/uRelDesenho.pas"/><IsPartOfProject Value="True"/></Unit124>
       <Unit125><Filename Value="src/telas/uFrmConsultaPreco.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmConsultaPreco"/><ResourceBaseClass Value="Form"/></Unit125>
+      <Unit126><Filename Value="src/relatorios/uRelVendasCliente.pas"/><IsPartOfProject Value="True"/></Unit126>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
