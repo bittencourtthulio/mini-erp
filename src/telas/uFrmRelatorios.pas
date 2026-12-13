@@ -45,7 +45,7 @@ uses
 {$R *.lfm}
 
 const
-  ALT_ITEM = 26;
+  ALT_ITEM = 25;
 
 // posicao vertical do item no catalogo, contando os titulos de grupo
 function TFrmRelatorios.TopoDoItem(Indice: Integer): Integer;
