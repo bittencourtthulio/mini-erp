@@ -7,6 +7,7 @@ interface
 uses
   SysUtils;
 
+function BuscarPercentualCupom(const Codigo: string; out Percentual: Double): Boolean;
 function SQLCupom(const Filtro: string): string;
 function SalvarCupom(Id: Integer; Anome: string; Adesconto: string; Avalidade: string): Boolean;
 procedure ExcluirCupom(Id: Integer);
@@ -14,7 +15,23 @@ procedure ExcluirCupom(Id: Integer);
 implementation
 
 uses
-  uConexao, uFormatacao, uGlobais;
+  SQLDB, uConexao, uFormatacao, uGlobais;
+
+function BuscarPercentualCupom(const Codigo: string; out Percentual: Double): Boolean;
+var
+  Q: TSQLQuery;
+begin
+  Percentual := 0;
+  Q := Consultar('select desconto from cupons where nome = ' + QuotedStr(Trim(Codigo)) +
+    ' collate nocase and date(validade) >= ' + QuotedStr(DataSQL(Date)) +
+    ' and desconto > 0 and desconto <= 100 order by id limit 1');
+  try
+    Result := not Q.EOF;
+    if Result then Percentual := Q.Fields[0].AsFloat;
+  finally
+    Q.Free;
+  end;
+end;
 
 function SQLCupom(const Filtro: string): string;
 begin

@@ -240,10 +240,54 @@ object FrmFrenteCaixa: TFrmFrenteCaixa
     ItemHeight = 24
     TabOrder = 7
   end
-  object lblRecebido: TLabel
+  object lblCupom: TLabel
     Left = 724
     Height = 20
     Top = 402
+    Width = 178
+    AutoSize = False
+    Caption = 'Cupom'
+    Transparent = True
+    Font.Color = $007d7566
+    Font.Height = -13
+    ParentFont = False
+  end
+  object edtCupom: TEdit
+    Left = 724
+    Height = 30
+    Top = 424
+    Width = 178
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    AutoSize = False
+    Color = $00ffffff
+    TabOrder = 8
+  end
+  object btnAplicar: TPanel
+    Left = 914
+    Height = 36
+    Top = 421
+    Width = 98
+    BevelOuter = bvNone
+    Caption = 'Aplicar'
+    Color = $00eae7e1
+    ParentColor = False
+    Cursor = crHandPoint
+    OnClick = btnAplicarClick
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    Font.Style = [fsBold]
+    TabOrder = 9
+    TabStop = True
+    OnEnter = BotaoEnter
+    OnExit = BotaoExit
+  end
+  object lblRecebido: TLabel
+    Left = 724
+    Height = 20
+    Top = 472
     Width = 288
     AutoSize = False
     Caption = 'Valor recebido'
@@ -256,21 +300,21 @@ object FrmFrenteCaixa: TFrmFrenteCaixa
   object edtRecebido: TEdit
     Left = 724
     Height = 30
-    Top = 424
+    Top = 494
     Width = 288
     Font.Color = $002c261b
     Font.Height = -14
     ParentFont = False
     AutoSize = False
     Color = $00ffffff
-    TabOrder = 8
+    TabOrder = 10
     Visible = False
     OnChange = edtRecebidoChange
   end
   object lblTroco: TLabel
     Left = 724
     Height = 26
-    Top = 466
+    Top = 536
     Width = 288
     AutoSize = False
     Caption = ''
@@ -290,7 +334,7 @@ object FrmFrenteCaixa: TFrmFrenteCaixa
     Caption = ''
     Color = $00ffffff
     ParentColor = False
-    TabOrder = 9
+    TabOrder = 11
     object btnFinalizar: TPanel
       Left = 28
       Height = 36
