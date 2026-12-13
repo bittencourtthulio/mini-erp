@@ -5,7 +5,7 @@ program erp;
 uses
   {$IFDEF UNIX}cthreads, cwstring,{$ENDIF}
   Interfaces, Forms,
-  uConfig, uAparencia, uFrmPrincipal, uFrmClientes, uFrmClientesCad, uFrmFichaCliente, uFrmPedido, uFrmFinanceiro, uFrmEstoque, uFrmProduto, uFrmConsultaPreco, uFrmProdutoCad, uFrmFornecedor, uFrmFornecedorCad, uFrmVendedor, uFrmVendedorCad, uFrmTransportadora, uFrmTransportadoraCad, uFrmCategoria, uFrmCategoriaCad, uFrmMarca, uFrmMarcaCad, uFrmUnidadeMedida, uFrmUnidadeMedidaCad, uFrmFormaPagamento, uFrmFormaPagamentoCad, uFrmCondicaoPagamento, uFrmCondicaoPagamentoCad, uFrmCidade, uFrmCidadeCad, uFrmBanco, uFrmBancoCad, uFrmLoja, uFrmLojaCad, uFrmPontoCaixa, uFrmPontoCaixaCad, uFrmFuncionario, uFrmFuncionarioCad, uFrmCentroCusto, uFrmCentroCustoCad, uFrmCampanha, uFrmCampanhaCad, uFrmCupom, uFrmCupomCad, uFrmTabelaPreco, uFrmTabelaPrecoCad, uFrmMotivoDevolucao, uFrmMotivoDevolucaoCad, uFrmContaPagar, uFrmContaPagarCad, uFrmCadastros, uFrmFrenteCaixa, uFrmPedidos, uFrmCompras, uFrmDevolucoes, uFrmRelatorios;
+  uConfig, uAparencia, uFrmPrincipal, uFrmClientes, uFrmClientesCad, uFrmFichaCliente, uFrmPedido, uFrmFinanceiro, uFrmAgendaVencimentos, uFrmEstoque, uFrmProduto, uFrmConsultaPreco, uFrmProdutoCad, uFrmFornecedor, uFrmFornecedorCad, uFrmVendedor, uFrmVendedorCad, uFrmTransportadora, uFrmTransportadoraCad, uFrmCategoria, uFrmCategoriaCad, uFrmMarca, uFrmMarcaCad, uFrmUnidadeMedida, uFrmUnidadeMedidaCad, uFrmFormaPagamento, uFrmFormaPagamentoCad, uFrmCondicaoPagamento, uFrmCondicaoPagamentoCad, uFrmCidade, uFrmCidadeCad, uFrmBanco, uFrmBancoCad, uFrmLoja, uFrmLojaCad, uFrmPontoCaixa, uFrmPontoCaixaCad, uFrmFuncionario, uFrmFuncionarioCad, uFrmCentroCusto, uFrmCentroCustoCad, uFrmCampanha, uFrmCampanhaCad, uFrmCupom, uFrmCupomCad, uFrmTabelaPreco, uFrmTabelaPrecoCad, uFrmMotivoDevolucao, uFrmMotivoDevolucaoCad, uFrmContaPagar, uFrmContaPagarCad, uFrmCadastros, uFrmFrenteCaixa, uFrmPedidos, uFrmCompras, uFrmDevolucoes, uFrmRelatorios;
 
 begin
   Application.Initialize;
@@ -16,6 +16,7 @@ begin
   Application.CreateForm(TFrmFichaCliente, FrmFichaCliente);
   Application.CreateForm(TFrmPedido, FrmPedido);
   Application.CreateForm(TFrmFinanceiro, FrmFinanceiro);
+  Application.CreateForm(TFrmAgendaVencimentos, FrmAgendaVencimentos);
   Application.CreateForm(TFrmEstoque, FrmEstoque);
   Application.CreateForm(TFrmProduto, FrmProduto);
   Application.CreateForm(TFrmConsultaPreco, FrmConsultaPreco);
