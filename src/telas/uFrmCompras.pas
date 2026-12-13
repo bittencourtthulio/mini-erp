@@ -23,9 +23,13 @@ type
     edtCusto: TEdit;
     pnlRodape: TPanel;
     btnRegistrar: TPanel;
+    btnSugestao: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnRegistrarClick(Sender: TObject);
+    procedure btnSugestaoClick(Sender: TObject);
+    procedure btnSugestaoEnter(Sender: TObject);
+    procedure btnSugestaoExit(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   end;
@@ -36,7 +40,7 @@ var
 implementation
 
 uses
-  uConexao, uCombos, uCompra;
+  uConexao, uCombos, uCompra, uFrmSugestaoCompra;
 
 {$R *.lfm}
 
@@ -59,6 +63,21 @@ begin
   FormShow(nil);
 end;
 
+procedure TFrmCompras.btnSugestaoClick(Sender: TObject);
+begin
+  FrmSugestaoCompra.ShowModal;
+end;
+
+procedure TFrmCompras.btnSugestaoEnter(Sender: TObject);
+begin
+  btnSugestao.Color := $001ca6ea;
+end;
+
+procedure TFrmCompras.btnSugestaoExit(Sender: TObject);
+begin
+  btnSugestao.Color := $00eae7e1;
+end;
+
 procedure TFrmCompras.btnVoltarClick(Sender: TObject);
 begin
   Close;
@@ -66,7 +85,12 @@ end;
 
 procedure TFrmCompras.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  if Key = VK_ESCAPE then
+  if (Key = VK_RETURN) and (ActiveControl = btnSugestao) then
+  begin
+    Key := 0;
+    btnSugestaoClick(Sender);
+  end
+  else if Key = VK_ESCAPE then
     Close;
 end;
 
