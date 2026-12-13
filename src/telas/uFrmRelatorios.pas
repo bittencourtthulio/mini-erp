@@ -45,7 +45,7 @@ uses
 {$R *.lfm}
 
 const
-  ALT_ITEM = 28;
+  ALT_ITEM = 26;
 
 // posicao vertical do item no catalogo, contando os titulos de grupo
 function TFrmRelatorios.TopoDoItem(Indice: Integer): Integer;
@@ -93,7 +93,7 @@ begin
         Font.Style := [];
       Font.Height := -14;
       Font.Color := $002C261B;
-      TextOut(14, Y + 6, NomeRelatorio(i));
+      TextOut(14, Y + 5, NomeRelatorio(i));
     end;
   end;
 end;
