@@ -6,7 +6,7 @@ uses
   {$IFDEF UNIX}cthreads, cwstring,{$ENDIF}
   Interfaces, Forms,
   uConfig, uAparencia, uFrmPrincipal, uFrmClientes, uFrmClientesCad, uFrmFichaCliente, uFrmPedido, uFrmFinanceiro, uFrmSimuladorParcelas, uFrmAgendaVencimentos, uFrmFechamentoCaixa, uFrmEstoque, uFrmProduto, uFrmFichaProduto, uFrmConsultaPreco, uFrmPromocoesHoje, uFrmProdutoCad, uFrmFornecedor, uFrmFornecedorCad, uFrmFichaFornecedor, uFrmVendedor, uFrmVendedorCad, uFrmTransportadora, uFrmTransportadoraCad, uFrmCategoria, uFrmCategoriaCad, uFrmMarca, uFrmMarcaCad, uFrmUnidadeMedida, uFrmUnidadeMedidaCad, uFrmFormaPagamento, uFrmFormaPagamentoCad, uFrmCondicaoPagamento, uFrmCondicaoPagamentoCad, uFrmCidade, uFrmCidadeCad, uFrmBanco, uFrmBancoCad, uFrmLoja, uFrmLojaCad, uFrmPontoCaixa, uFrmPontoCaixaCad, uFrmSituacaoCaixas, uFrmFuncionario, uFrmFuncionarioCad, uFrmCentroCusto, uFrmCentroCustoCad, uFrmCampanha, uFrmCampanhaCad, uFrmCupom, uFrmCupomCad, uFrmTabelaPreco, uFrmTabelaPrecoCad, uFrmMotivoDevolucao, uFrmMotivoDevolucaoCad, uFrmContaPagar, uFrmContaPagarCad, uFrmCadastros, uFrmFrenteCaixa, uFrmPedidos, uFrmCompras, uFrmSugestaoCompra, uFrmDevolucoes, uFrmRelatorios,
-  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito, uRelVendasEstado;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito, uRelVendasEstado, uRelEvolucaoCusto;
 
 begin
   Application.Initialize;

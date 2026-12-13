@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito, uRelVendasEstado;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito, uRelVendasEstado, uRelEvolucaoCusto;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 25;
+  TOTAL_RELATORIOS = 26;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -77,6 +77,7 @@ const
     (Nome: 'Compras por fornecedor'; Grupo: 'Estoque'; Descricao: 'Volume comprado de cada fornecedor'; Rotulo: 'Fornecedor'; Grafico: 'Total'; Somar: 'Compras,Total'),
     (Nome: 'Devoluções por motivo'; Grupo: 'Estoque'; Descricao: 'Por que a mercadoria voltou'; Rotulo: 'Nome'; Grafico: 'Ocorrencias'; Somar: 'Ocorrencias,Qtd'),
     (Nome: 'Devoluções por produto'; Grupo: 'Estoque'; Descricao: 'Produtos em ordem decrescente de quantidade devolvida'; Rotulo: 'Produto'; Grafico: 'Qtd'; Somar: 'Ocorrencias,Qtd'),
+    (Nome: 'Evolução do custo de compra'; Grupo: 'Estoque'; Descricao: 'Variação do custo unitário em relação à compra anterior do mesmo produto'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Contas a receber'; Grupo: 'Financeiro'; Descricao: 'Títulos em aberto por vencimento'; Rotulo: ''; Grafico: ''; Somar: 'Valor'),
     (Nome: 'Fluxo de caixa previsto'; Grupo: 'Financeiro'; Descricao: 'Entradas e saídas em aberto, dia a dia'; Rotulo: ''; Grafico: ''; Somar: 'Entradas,Saidas'),
     (Nome: 'Títulos vencidos'; Grupo: 'Financeiro'; Descricao: 'O que já deveria ter sido recebido'; Rotulo: 'Cliente'; Grafico: 'Valor'; Somar: 'Valor'),
@@ -122,12 +123,13 @@ begin
     16: Result := SQLRelCompras;
     17: Result := SQLRelDevolucoes;
     18: Result := SQLRelDevolucoesProduto;
-    19: Result := SQLReceber;
-    20: Result := SQLRelFluxo;
-    21: Result := SQLRelInadimplencia;
-    22: Result := SQLRelPagarFornecedor;
-    23: Result := SQLRelLimiteCredito;
-    24: Result := SQLClientes('');
+    19: Result := SQLRelEvolucaoCusto;
+    20: Result := SQLReceber;
+    21: Result := SQLRelFluxo;
+    22: Result := SQLRelInadimplencia;
+    23: Result := SQLRelPagarFornecedor;
+    24: Result := SQLRelLimiteCredito;
+    25: Result := SQLClientes('');
   else
     Result := '';
   end;
@@ -151,7 +153,11 @@ begin
   case Tipo of
     tcDinheiro: Result := FormatFloat('"R$ "#,##0.00;"-R$ "#,##0.00', Celula.Numero);
     tcNumero: Result := FormatFloat('#,##0.##', Celula.Numero);
-    tcPercentual: Result := FormatFloat('0.0', Celula.Numero) + '%';
+    tcPercentual:
+      if Celula.Texto = '' then
+        Result := ''
+      else
+        Result := FormatFloat('0.0', Celula.Numero) + '%';
     tcData:
       if Length(Celula.Texto) = 10 then
         Result := Copy(Celula.Texto, 9, 2) + '/' + Copy(Celula.Texto, 6, 2) + '/' + Copy(Celula.Texto, 1, 4)
@@ -296,7 +302,7 @@ begin
       for i := 0 to q.FieldCount - 1 do
       begin
         Dados.Linhas[n][i].Texto := q.Fields[i].AsString;
-        if Dados.Tipos[i] in [tcNumero, tcDinheiro, tcPercentual] then
+        if (Dados.Tipos[i] in [tcNumero, tcDinheiro, tcPercentual]) and not q.Fields[i].IsNull then
           Dados.Linhas[n][i].Numero := q.Fields[i].AsFloat;
         if Dados.Colunas[i] = 'Usado %' then
           Dados.Destacar[n] := Dados.Linhas[n][i].Numero > 80;
