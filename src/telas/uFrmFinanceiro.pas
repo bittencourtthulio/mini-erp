@@ -23,9 +23,11 @@ type
     btnLancar: TPanel;
     btnVoltar: TPanel;
     btnAgenda: TPanel;
+    btnFechamento: TPanel;
+    procedure btnFechamentoClick(Sender: TObject);
     procedure btnAgendaClick(Sender: TObject);
-    procedure btnAgendaEnter(Sender: TObject);
-    procedure btnAgendaExit(Sender: TObject);
+    procedure BotaoEnter(Sender: TObject);
+    procedure BotaoExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnReceberClick(Sender: TObject);
     procedure btnPagarClick(Sender: TObject);
@@ -40,7 +42,7 @@ var
 implementation
 
 uses
-  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar, uFrmAgendaVencimentos;
+  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar, uFrmAgendaVencimentos, uFrmFechamentoCaixa;
 
 {$R *.lfm}
 
@@ -77,19 +79,24 @@ begin
   FormShow(nil);
 end;
 
+procedure TFrmFinanceiro.btnFechamentoClick(Sender: TObject);
+begin
+  FrmFechamentoCaixa.ShowModal;
+end;
+
 procedure TFrmFinanceiro.btnAgendaClick(Sender: TObject);
 begin
   FrmAgendaVencimentos.ShowModal;
 end;
 
-procedure TFrmFinanceiro.btnAgendaEnter(Sender: TObject);
+procedure TFrmFinanceiro.BotaoEnter(Sender: TObject);
 begin
-  btnAgenda.Color := $001ca6ea;
+  TPanel(Sender).Color := $001ca6ea;
 end;
 
-procedure TFrmFinanceiro.btnAgendaExit(Sender: TObject);
+procedure TFrmFinanceiro.BotaoExit(Sender: TObject);
 begin
-  btnAgenda.Color := $00eae7e1;
+  TPanel(Sender).Color := $00eae7e1;
 end;
 
 procedure TFrmFinanceiro.btnVoltarClick(Sender: TObject);
@@ -103,6 +110,11 @@ begin
   begin
     Key := 0;
     btnAgendaClick(Sender);
+  end
+  else if (Key = VK_RETURN) and (ActiveControl = btnFechamento) then
+  begin
+    Key := 0;
+    btnFechamentoClick(Sender);
   end
   else if Key = VK_ESCAPE then
     Close;
