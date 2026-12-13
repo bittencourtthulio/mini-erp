@@ -10,6 +10,7 @@ uses
 function SQLProduto(const Filtro: string): string;
 function SQLConsultaPreco(const Filtro: string): string;
 function SalvarProduto(Id: Integer; Anome: string; Apreco: string; Aestoque: string; Aminimo: string; Acusto: string; Acodigo: string; Acategoria_id: string; Amarca_id: string): Boolean;
+function ProdutoTemMovimento(Id: Integer): Boolean;
 procedure ExcluirProduto(Id: Integer);
 
 implementation
@@ -70,9 +71,15 @@ begin
   end;
 end;
 
+function ProdutoTemMovimento(Id: Integer): Boolean;
+begin
+  Result := Valor('select exists(select 1 from itens where produto_id=' + IntToStr(Id) +
+    ') or exists(select 1 from compras where produto_id=' + IntToStr(Id) + ')') = '1';
+end;
+
 procedure ExcluirProduto(Id: Integer);
 begin
-  if Id > 0 then
+  if (Id > 0) and not ProdutoTemMovimento(Id) then
     Executar('delete from produtos where id=' + IntToStr(Id));
 end;
 
