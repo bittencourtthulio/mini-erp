@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 23;
+  TOTAL_RELATORIOS = 24;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -80,6 +80,7 @@ const
     (Nome: 'Fluxo de caixa previsto'; Grupo: 'Financeiro'; Descricao: 'Entradas e saídas em aberto, dia a dia'; Rotulo: ''; Grafico: ''; Somar: 'Entradas,Saidas'),
     (Nome: 'Títulos vencidos'; Grupo: 'Financeiro'; Descricao: 'O que já deveria ter sido recebido'; Rotulo: 'Cliente'; Grafico: 'Valor'; Somar: 'Valor'),
     (Nome: 'Contas a pagar por fornecedor'; Grupo: 'Financeiro'; Descricao: 'Contas em aberto, próximo vencimento e valor por fornecedor'; Rotulo: 'Fornecedor'; Grafico: 'Valor'; Somar: 'Contas,Valor'),
+    (Nome: 'Limite de crédito utilizado'; Grupo: 'Financeiro'; Descricao: 'Clientes com mais de 80% do limite utilizado estão destacados'; Rotulo: ''; Grafico: ''; Somar: 'Limite,Em aberto,Disponivel'),
     (Nome: 'Carteira de clientes'; Grupo: 'Cadastros'; Descricao: 'Clientes, tipo de desconto e limite de crédito'; Rotulo: 'Nome'; Grafico: 'Limite'; Somar: 'Limite')
   );
 
@@ -123,7 +124,8 @@ begin
     19: Result := SQLRelFluxo;
     20: Result := SQLRelInadimplencia;
     21: Result := SQLRelPagarFornecedor;
-    22: Result := SQLClientes('');
+    22: Result := SQLRelLimiteCredito;
+    23: Result := SQLClientes('');
   else
     Result := '';
   end;
@@ -131,7 +133,7 @@ end;
 
 function TipoDaColuna(const Nome: string): TTipoColuna;
 const
-  DINHEIRO = ',Total,Total de frete,Subtotal,Desconto,Receita,Custo,Valor,Preco,Comissao,Limite,Ticket medio,Taxa paga,Entradas,Saidas,';
+  DINHEIRO = ',Total,Total de frete,Subtotal,Desconto,Receita,Custo,Valor,Preco,Comissao,Limite,Em aberto,Disponivel,Ticket medio,Taxa paga,Entradas,Saidas,';
   NUMERO = ',Qtd,Pedidos,Pedidos com frete,Compras,Contas,Ocorrencias,Estoque,Saldo,Minimo,Comprar,';
 begin
   if Pos(',' + Nome + ',', DINHEIRO) > 0 then Result := tcDinheiro
@@ -263,6 +265,8 @@ begin
   else if Coluna = 'Custo' then Result := 'valor a custo'
   else if Coluna = 'Valor' then Result := 'valor total'
   else if Coluna = 'Receita' then Result := 'receita total'
+  else if Coluna = 'Em aberto' then Result := 'em aberto'
+  else if Coluna = 'Disponivel' then Result := 'crédito disponível'
   else if Coluna = 'Limite' then Result := 'em limites de crédito'
   else Result := 'em ' + LowerCase(Coluna);
 end;
@@ -292,6 +296,8 @@ begin
         Dados.Linhas[n][i].Texto := q.Fields[i].AsString;
         if Dados.Tipos[i] in [tcNumero, tcDinheiro, tcPercentual] then
           Dados.Linhas[n][i].Numero := q.Fields[i].AsFloat;
+        if Dados.Colunas[i] = 'Usado %' then
+          Dados.Destacar[n] := Dados.Linhas[n][i].Numero > 80;
       end;
       q.Next;
     end;
