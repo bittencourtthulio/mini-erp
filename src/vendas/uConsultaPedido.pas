@@ -10,6 +10,7 @@ uses
 function SQLPedidos(const Filtro, DataInicial, DataFinal: string): string;
 function SQLPedidosCliente(ClienteId: Integer): string;
 function SQLItensPedido(Id: Integer): string;
+function SQLRepetirPedido(Id: Integer): string;
 procedure CancelarPedido(Id: Integer);
 
 implementation
@@ -38,6 +39,12 @@ function SQLItensPedido(Id: Integer): string;
 begin
   Result := 'select p.nome as "Produto", i.qtd as "Qtd", i.preco as "Preco", i.qtd * i.preco as "Valor" ' +
     'from itens i join produtos p on p.id=i.produto_id where i.pedido_id=' + IntToStr(Id);
+end;
+
+function SQLRepetirPedido(Id: Integer): string;
+begin
+  Result := 'select p.cliente_id, i.produto_id, i.qtd from pedidos p ' +
+    'join itens i on i.pedido_id=p.id where p.id=' + IntToStr(Id) + ' order by i.id';
 end;
 
 // cancela o pedido (o estoque e o título continuam como estão)
