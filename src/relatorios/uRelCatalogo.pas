@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor, uRelLimiteCredito, uRelVendasEstado;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 24;
+  TOTAL_RELATORIOS = 25;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -69,6 +69,7 @@ const
     (Nome: 'Vendas por marca'; Grupo: 'Vendas'; Descricao: 'Quantidade e valor dos itens de pedidos fechados por marca'; Rotulo: 'Nome'; Grafico: 'Total'; Somar: 'Qtd,Total'),
     (Nome: 'Descontos por vendedor'; Grupo: 'Vendas'; Descricao: 'Descontos sobre o subtotal dos pedidos fechados por vendedor'; Rotulo: 'Nome'; Grafico: 'Desconto %'; Somar: 'Pedidos,Subtotal,Desconto'),
     (Nome: 'Frete cobrado por mês'; Grupo: 'Vendas'; Descricao: 'Frete cobrado nos pedidos fechados de cada mês'; Rotulo: 'Mes'; Grafico: 'Total de frete'; Somar: 'Pedidos com frete,Total de frete'),
+    (Nome: 'Vendas por estado'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados por UF do cliente'; Rotulo: 'UF'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
     (Nome: 'Reposição de estoque'; Grupo: 'Estoque'; Descricao: 'Produtos abaixo do mínimo e quanto comprar'; Rotulo: 'Produto'; Grafico: 'Comprar'; Somar: 'Comprar'),
     (Nome: 'Valor do estoque'; Grupo: 'Estoque'; Descricao: 'Dinheiro parado na loja, a custo e a preço de venda'; Rotulo: 'Produto'; Grafico: 'Valor'; Somar: 'Estoque,Custo,Valor'),
     (Nome: 'Margem por produto'; Grupo: 'Estoque'; Descricao: 'Da menor para a maior margem sobre o preço de venda'; Rotulo: 'Produto'; Grafico: 'Margem %'; Somar: ''),
@@ -112,20 +113,21 @@ begin
     8: Result := SQLRelVendasMarca;
     9: Result := SQLRelDescontosVendedor;
     10: Result := SQLRelFreteMes;
-    11: Result := 'select nome as "Produto", estoque as "Saldo", minimo as "Minimo", minimo*2-estoque as "Comprar" ' +
+    11: Result := SQLRelVendasEstado;
+    12: Result := 'select nome as "Produto", estoque as "Saldo", minimo as "Minimo", minimo*2-estoque as "Comprar" ' +
          'from produtos where estoque < minimo order by 4 desc';
-    12: Result := SQLRelValorEstoque;
-    13: Result := SQLRelMargem;
-    14: Result := SQLRelSemGiro;
-    15: Result := SQLRelCompras;
-    16: Result := SQLRelDevolucoes;
-    17: Result := SQLRelDevolucoesProduto;
-    18: Result := SQLReceber;
-    19: Result := SQLRelFluxo;
-    20: Result := SQLRelInadimplencia;
-    21: Result := SQLRelPagarFornecedor;
-    22: Result := SQLRelLimiteCredito;
-    23: Result := SQLClientes('');
+    13: Result := SQLRelValorEstoque;
+    14: Result := SQLRelMargem;
+    15: Result := SQLRelSemGiro;
+    16: Result := SQLRelCompras;
+    17: Result := SQLRelDevolucoes;
+    18: Result := SQLRelDevolucoesProduto;
+    19: Result := SQLReceber;
+    20: Result := SQLRelFluxo;
+    21: Result := SQLRelInadimplencia;
+    22: Result := SQLRelPagarFornecedor;
+    23: Result := SQLRelLimiteCredito;
+    24: Result := SQLClientes('');
   else
     Result := '';
   end;
