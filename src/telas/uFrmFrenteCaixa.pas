@@ -26,6 +26,9 @@ type
     cboForma: TComboBox;
     lblVend: TLabel;
     cboVendedor: TComboBox;
+    lblCupom: TLabel;
+    edtCupom: TEdit;
+    btnAplicar: TPanel;
     lblRecebido: TLabel;
     edtRecebido: TEdit;
     lblTroco: TLabel;
@@ -39,6 +42,7 @@ type
     procedure btnAddClick(Sender: TObject);
     procedure btnRemoverClick(Sender: TObject);
     procedure cboFormaChange(Sender: TObject);
+    procedure btnAplicarClick(Sender: TObject);
     procedure edtRecebidoChange(Sender: TObject);
     procedure btnFinalizarClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
@@ -46,6 +50,9 @@ type
     procedure BotaoExit(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
+    FCupom: string;
+    FPercentualCupom: Double;
+    function AplicarCupom: Boolean;
     function CalcularTroco(out Troco: Int64): Boolean;
   end;
 
@@ -55,7 +62,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa;
+  uGlobais, uConexao, uCombos, uFuncoes, uFormatacao, uPedido, uVendaCaixa, uCupom;
 
 {$R *.lfm}
 
@@ -70,6 +77,9 @@ end;
 
 procedure TFrmFrenteCaixa.btnLimparClick(Sender: TObject);
 begin
+  FCupom := '';
+  FPercentualCupom := 0;
+  edtCupom.Clear;
   edtRecebido.Clear;
   grd.RowCount := 1;
   grd.ColCount := 5;
@@ -108,16 +118,47 @@ begin
   cboFormaChange(nil);
 end;
 
+function TFrmFrenteCaixa.AplicarCupom: Boolean;
+var
+  Codigo: string;
+  Percentual: Double;
+begin
+  Result := False;
+  Codigo := Trim(edtCupom.Text);
+  Percentual := 0;
+  if Codigo <> '' then
+    if not BuscarPercentualCupom(Codigo, Percentual) then
+    begin
+      ShowMessage('Cupom inexistente, vencido ou inválido. O total não foi alterado.');
+      edtCupom.Text := FCupom;
+      edtCupom.SetFocus;
+      edtCupom.SelectAll;
+      Exit;
+    end;
+  FCupom := Codigo;
+  FPercentualCupom := Percentual;
+  edtCupom.Text := FCupom;
+  cboFormaChange(nil);
+  Result := True;
+end;
+
+procedure TFrmFrenteCaixa.btnAplicarClick(Sender: TObject);
+begin
+  AplicarCupom;
+end;
+
 procedure TFrmFrenteCaixa.cboFormaChange(Sender: TObject);
 var i: Integer; sub: Double;
 begin
   sub := 0;
   for i := 1 to grd.RowCount - 1 do
     sub := sub + StrToFloatDef(grd.Cells[4, i], 0);
-  gDesconto := DescontoCaixa(cboForma.Text, sub);
+  gDesconto := DescontoCaixa(cboForma.Text, sub, FPercentualCupom);
   gTotal := sub - gDesconto;
   lblTotal.Caption := Dinheiro(gTotal);
   lblDesc.Caption := 'Desconto: ' + Dinheiro(gDesconto);
+  if FCupom <> '' then
+    lblDesc.Caption := lblDesc.Caption + ' (cupom ' + FloatToStr(FPercentualCupom) + '%)';
   lblRecebido.Visible := cboForma.Text = 'Dinheiro';
   edtRecebido.Visible := lblRecebido.Visible;
   lblTroco.Visible := lblRecebido.Visible;
@@ -185,6 +226,7 @@ end;
 procedure TFrmFrenteCaixa.btnFinalizarClick(Sender: TObject);
 var
   Troco: Int64;
+  TotalAnterior: Double;
   i: Integer; itens: array of Integer; qtds: array of Double;
 begin
   if grd.RowCount < 2 then
@@ -192,7 +234,13 @@ begin
     ShowMessage('Nenhum item na venda.');
     Exit;
   end;
-  cboFormaChange(nil);
+  TotalAnterior := gTotal;
+  if not AplicarCupom then Exit;
+  if Round(TotalAnterior * 100) <> Round(gTotal * 100) then
+  begin
+    ShowMessage('Total atualizado para ' + Dinheiro(gTotal) + '. Confira e finalize novamente.');
+    Exit;
+  end;
   if cboForma.Text = 'Dinheiro' then
   begin
     if not CalcularTroco(Troco) then
@@ -255,6 +303,8 @@ begin
     VK_RETURN:
       if ActiveControl = edtQtd then
         Botao := btnAdd
+      else if (ActiveControl = edtCupom) or (ActiveControl = btnAplicar) then
+        Botao := btnAplicar
       else if ActiveControl = edtRecebido then
         Botao := btnFinalizar
       else if (ActiveControl = btnAdd) or (ActiveControl = btnFinalizar) or
