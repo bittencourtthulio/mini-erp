@@ -23,15 +23,20 @@ type
     grdItens: TStringGrid;
     pnlRodape: TPanel;
     btnCancelar: TPanel;
+    btnRepetir: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
     procedure grdClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
+    procedure btnRepetirClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     FConsulta: string;
+    FPedidoOrigem: Integer;
+    procedure PrepararRepeticao(Sender: TObject);
+    procedure PedidoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure AtualizarPedidos;
   end;
 
@@ -41,7 +46,7 @@ var
 implementation
 
 uses
-  uConexao, uConsultaPedido, uFormatacao, uValidacao;
+  uConexao, uConsultaPedido, uFormatacao, uValidacao, uCombos, uFrmPedido;
 
 {$R *.lfm}
 
@@ -115,6 +120,82 @@ begin
   AtualizarPedidos;
 end;
 
+procedure TFrmPedidos.btnRepetirClick(Sender: TObject);
+var
+  AoMostrar: TNotifyEvent;
+  AoTeclar: TKeyEvent;
+begin
+  if (grd.Row < 1) or (grd.Row >= grd.RowCount) then Exit;
+  FPedidoOrigem := StrToIntDef(grd.Cells[0, grd.Row], 0);
+  if FPedidoOrigem <= 0 then Exit;
+
+  AoMostrar := FrmPedido.OnShow;
+  AoTeclar := FrmPedido.OnKeyDown;
+  try
+    FrmPedido.OnShow := PrepararRepeticao;
+    FrmPedido.OnKeyDown := PedidoKeyDown;
+    FrmPedido.ShowModal;
+  finally
+    FrmPedido.OnShow := AoMostrar;
+    FrmPedido.OnKeyDown := AoTeclar;
+    FPedidoOrigem := 0;
+  end;
+  AtualizarPedidos;
+end;
+
+procedure TFrmPedidos.PrepararRepeticao(Sender: TObject);
+var
+  q: TSQLQuery;
+begin
+  // Primeiro inicializa os combos e a grade como em Novo pedido.
+  FrmPedido.FormShow(Sender);
+  q := Consultar(SQLRepetirPedido(FPedidoOrigem));
+  try
+    if q.EOF then Exit;
+    SelecionarCombo(FrmPedido.cboCliente, q.FieldByName('cliente_id').AsInteger);
+    while not q.EOF do
+    begin
+      SelecionarCombo(FrmPedido.cboProduto, q.FieldByName('produto_id').AsInteger);
+      if (FrmPedido.cboCliente.ItemIndex < 0) or (FrmPedido.cboProduto.ItemIndex < 0) then
+      begin
+        FrmPedido.btnLimparClick(nil);
+        ShowMessage('Não foi possível localizar o cliente ou produto do pedido.');
+        Exit;
+      end;
+      FrmPedido.edtQtd.Text := FloatToStr(q.FieldByName('qtd').AsFloat);
+      // A inclusão normal consulta o preço atual e recalcula os totais.
+      FrmPedido.btnAddClick(FrmPedido.btnAdd);
+      q.Next;
+    end;
+  finally
+    q.Free;
+    FrmPedido.edtQtd.Text := '1';
+  end;
+  FrmPedido.ActiveControl := FrmPedido.cboCliente;
+end;
+
+procedure TFrmPedidos.PedidoKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+begin
+  if Key = VK_ESCAPE then
+  begin
+    Key := 0;
+    FrmPedido.Close;
+  end
+  else if Key = VK_RETURN then
+  begin
+    Key := 0;
+    if FrmPedido.ActiveControl = FrmPedido.btnVoltar then FrmPedido.Close
+    else if FrmPedido.ActiveControl = FrmPedido.btnLimpar then FrmPedido.btnLimparClick(nil)
+    else if FrmPedido.ActiveControl = FrmPedido.btnNota then FrmPedido.btnNotaClick(nil)
+    else if (FrmPedido.ActiveControl = FrmPedido.btnAdd) or
+      (FrmPedido.ActiveControl = FrmPedido.edtQtd) or
+      (FrmPedido.ActiveControl = FrmPedido.cboProduto) then FrmPedido.btnAddClick(nil)
+    else if FrmPedido.btnFechar.Enabled then FrmPedido.btnFecharClick(nil);
+  end
+  else
+    FrmPedido.FormKeyDown(Sender, Key, Shift);
+end;
+
 procedure TFrmPedidos.btnVoltarClick(Sender: TObject);
 begin
   Close;
@@ -133,6 +214,8 @@ begin
         Key := 0;
         if ActiveControl = btnCancelar then
           btnCancelarClick(nil)
+        else if ActiveControl = btnRepetir then
+          btnRepetirClick(nil)
         else if ActiveControl = btnVoltar then
           Close
         else
