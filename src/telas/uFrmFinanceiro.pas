@@ -22,6 +22,10 @@ type
     btnPagar: TPanel;
     btnLancar: TPanel;
     btnVoltar: TPanel;
+    btnAgenda: TPanel;
+    procedure btnAgendaClick(Sender: TObject);
+    procedure btnAgendaEnter(Sender: TObject);
+    procedure btnAgendaExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnReceberClick(Sender: TObject);
     procedure btnPagarClick(Sender: TObject);
@@ -36,7 +40,7 @@ var
 implementation
 
 uses
-  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar;
+  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar, uFrmAgendaVencimentos;
 
 {$R *.lfm}
 
@@ -73,6 +77,21 @@ begin
   FormShow(nil);
 end;
 
+procedure TFrmFinanceiro.btnAgendaClick(Sender: TObject);
+begin
+  FrmAgendaVencimentos.ShowModal;
+end;
+
+procedure TFrmFinanceiro.btnAgendaEnter(Sender: TObject);
+begin
+  btnAgenda.Color := $001ca6ea;
+end;
+
+procedure TFrmFinanceiro.btnAgendaExit(Sender: TObject);
+begin
+  btnAgenda.Color := $00eae7e1;
+end;
+
 procedure TFrmFinanceiro.btnVoltarClick(Sender: TObject);
 begin
   Close;
@@ -80,7 +99,12 @@ end;
 
 procedure TFrmFinanceiro.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  if Key = VK_ESCAPE then
+  if (Key = VK_RETURN) and (ActiveControl = btnAgenda) then
+  begin
+    Key := 0;
+    btnAgendaClick(Sender);
+  end
+  else if Key = VK_ESCAPE then
     Close;
 end;
 
