@@ -9,6 +9,7 @@ uses
 
 function RegistrarCompra(FornecedorId, ProdutoId: Integer; Qtd, Custo: Double): Boolean;
 function SQLCompras: string;
+function SQLComprasFornecedor(FornecedorId: Integer): string;
 
 implementation
 
@@ -35,6 +36,14 @@ function SQLCompras: string;
 begin
   Result := 'select c.id as "Cod", c.data as "Data", f.nome as "Fornecedor", p.nome as "Produto", c.qtd as "Qtd", c.custo as "Custo" ' +
     'from compras c join fornecedores f on f.id=c.fornecedor_id join produtos p on p.id=c.produto_id order by c.id desc';
+end;
+
+function SQLComprasFornecedor(FornecedorId: Integer): string;
+begin
+  Result := 'select c.data as "Data", coalesce(p.nome, ''Produto #'' || c.produto_id) as "Produto", ' +
+    'c.qtd as "Qtd", c.custo as "Custo", round(c.qtd*c.custo, 2) as "Total" ' +
+    'from compras c left join produtos p on p.id=c.produto_id ' +
+    'where c.fornecedor_id=' + IntToStr(FornecedorId) + ' order by c.data desc, c.id desc';
 end;
 
 end.
