@@ -22,8 +22,10 @@ type
     btnPagar: TPanel;
     btnLancar: TPanel;
     btnVoltar: TPanel;
+    btnSimulador: TPanel;
     btnAgenda: TPanel;
     btnFechamento: TPanel;
+    procedure btnSimuladorClick(Sender: TObject);
     procedure btnFechamentoClick(Sender: TObject);
     procedure btnAgendaClick(Sender: TObject);
     procedure BotaoEnter(Sender: TObject);
@@ -42,7 +44,7 @@ var
 implementation
 
 uses
-  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar, uFrmAgendaVencimentos, uFrmFechamentoCaixa;
+  uConexao, uContasReceber, uContasPagar, uCaixa, uJuros, uBoleto, uFormatacao, uFrmContaPagar, uFrmAgendaVencimentos, uFrmFechamentoCaixa, uFrmSimuladorParcelas;
 
 {$R *.lfm}
 
@@ -84,6 +86,11 @@ begin
   FrmFechamentoCaixa.ShowModal;
 end;
 
+procedure TFrmFinanceiro.btnSimuladorClick(Sender: TObject);
+begin
+  FrmSimuladorParcelas.ShowModal;
+end;
+
 procedure TFrmFinanceiro.btnAgendaClick(Sender: TObject);
 begin
   FrmAgendaVencimentos.ShowModal;
@@ -106,7 +113,12 @@ end;
 
 procedure TFrmFinanceiro.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  if (Key = VK_RETURN) and (ActiveControl = btnAgenda) then
+  if (Key = VK_RETURN) and (ActiveControl = btnSimulador) then
+  begin
+    Key := 0;
+    btnSimuladorClick(Sender);
+  end
+  else if (Key = VK_RETURN) and (ActiveControl = btnAgenda) then
   begin
     Key := 0;
     btnAgendaClick(Sender);
