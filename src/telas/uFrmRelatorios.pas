@@ -45,7 +45,7 @@ uses
 {$R *.lfm}
 
 const
-  ALT_ITEM = 24;
+  ALT_ITEM = 23;
 
 // posicao vertical do item no catalogo, contando os titulos de grupo
 function TFrmRelatorios.TopoDoItem(Indice: Integer): Integer;
@@ -56,7 +56,7 @@ begin
   for i := 0 to Indice do
   begin
     if (i = 0) or (GrupoRelatorio(i) <> GrupoRelatorio(i - 1)) then
-      Inc(Result, 30);
+      Inc(Result, 28);
     if i < Indice then
       Inc(Result, ALT_ITEM);
   end;
