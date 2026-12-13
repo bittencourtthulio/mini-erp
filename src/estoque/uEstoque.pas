@@ -7,7 +7,7 @@ interface
 uses
   SysUtils;
 
-function SQLPosicao: string;
+function SQLPosicao(SomenteAbaixo: Boolean = False): string;
 procedure EntradaEstoque(ProdutoId: Integer; Qtd: Double);
 
 implementation
@@ -15,9 +15,12 @@ implementation
 uses
   uConexao, uFormatacao, uMovimento;
 
-function SQLPosicao: string;
+function SQLPosicao(SomenteAbaixo: Boolean): string;
 begin
-  Result := 'select id as "Cod", nome as "Nome", estoque as "Estoque", minimo as "Minimo" from produtos order by nome';
+  Result := 'select id as "Cod", nome as "Nome", estoque as "Estoque", minimo as "Minimo" from produtos';
+  if SomenteAbaixo then
+    Result := Result + ' where estoque < minimo';
+  Result := Result + ' order by nome';
 end;
 
 procedure EntradaEstoque(ProdutoId: Integer; Qtd: Double);

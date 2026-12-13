@@ -26,7 +26,7 @@ object FrmEstoque: TFrmEstoque
       Left = 28
       Height = 30
       Top = 14
-      Width = 984
+      Width = 680
       AutoSize = False
       Caption = 'Estoque'
       Transparent = True
@@ -39,13 +39,27 @@ object FrmEstoque: TFrmEstoque
       Left = 28
       Height = 20
       Top = 48
-      Width = 984
+      Width = 680
       AutoSize = False
       Caption = 'Selecione um produto para dar entrada ou ajustar'
       Transparent = True
       Font.Color = $007d7566
       Font.Height = -13
       ParentFont = False
+    end
+    object chkAbaixoMinimo: TCheckBox
+      Left = 748
+      Height = 28
+      Top = 25
+      Width = 264
+      AutoSize = False
+      Caption = 'Somente abaixo do m'#237'nimo'
+      Font.Color = $002c261b
+      Font.Height = -13
+      ParentFont = False
+      TabOrder = 0
+      TabStop = True
+      OnChange = MostrarPosicao
     end
   end
   object grd: TStringGrid
@@ -70,7 +84,7 @@ object FrmEstoque: TFrmEstoque
     Options = [goFixedHorzLine, goHorzLine, goRowSelect, goSmoothScroll, goThumbTracking]
     RowCount = 1
     ScrollBars = ssAutoVertical
-    OnClick = grdClick
+    TabStop = True
     TabOrder = 1
   end
   object l1: TLabel
@@ -122,7 +136,10 @@ object FrmEstoque: TFrmEstoque
       Font.Height = -14
       ParentFont = False
       Font.Style = [fsBold]
-      TabOrder = 4
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      TabOrder = 0
+      TabStop = True
     end
     object btnInventario: TPanel
       Left = 190
@@ -139,7 +156,10 @@ object FrmEstoque: TFrmEstoque
       Font.Height = -14
       ParentFont = False
       Font.Style = [fsBold]
-      TabOrder = 5
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      TabOrder = 1
+      TabStop = True
     end
     object btnMov: TPanel
       Left = 382
@@ -156,7 +176,10 @@ object FrmEstoque: TFrmEstoque
       Font.Height = -14
       ParentFont = False
       Font.Style = [fsBold]
-      TabOrder = 6
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      TabOrder = 2
+      TabStop = True
     end
     object btnPosicao: TPanel
       Left = 534
@@ -168,12 +191,15 @@ object FrmEstoque: TFrmEstoque
       Color = $00eae7e1
       ParentColor = False
       Cursor = crHandPoint
-      OnClick = FormShow
+      OnClick = MostrarPosicao
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
       Font.Style = [fsBold]
-      TabOrder = 7
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      TabOrder = 3
+      TabStop = True
     end
     object btnVoltar: TPanel
       Left = 912
@@ -190,7 +216,10 @@ object FrmEstoque: TFrmEstoque
       Font.Height = -14
       ParentFont = False
       Font.Style = [fsBold]
-      TabOrder = 8
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      TabOrder = 4
+      TabStop = True
     end
   end
 end
