@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor;
+  uRelDescontosVendedor, uRelFreteMes;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 20;
+  TOTAL_RELATORIOS = 21;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -68,6 +68,7 @@ const
     (Nome: 'Vendas por loja'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados por loja do vendedor'; Rotulo: 'Nome'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
     (Nome: 'Vendas por marca'; Grupo: 'Vendas'; Descricao: 'Quantidade e valor dos itens de pedidos fechados por marca'; Rotulo: 'Nome'; Grafico: 'Total'; Somar: 'Qtd,Total'),
     (Nome: 'Descontos por vendedor'; Grupo: 'Vendas'; Descricao: 'Descontos sobre o subtotal dos pedidos fechados por vendedor'; Rotulo: 'Nome'; Grafico: 'Desconto %'; Somar: 'Pedidos,Subtotal,Desconto'),
+    (Nome: 'Frete cobrado por mês'; Grupo: 'Vendas'; Descricao: 'Frete cobrado nos pedidos fechados de cada mês'; Rotulo: 'Mes'; Grafico: 'Total de frete'; Somar: 'Pedidos com frete,Total de frete'),
     (Nome: 'Reposição de estoque'; Grupo: 'Estoque'; Descricao: 'Produtos abaixo do mínimo e quanto comprar'; Rotulo: 'Produto'; Grafico: 'Comprar'; Somar: 'Comprar'),
     (Nome: 'Valor do estoque'; Grupo: 'Estoque'; Descricao: 'Dinheiro parado na loja, a custo e a preço de venda'; Rotulo: 'Produto'; Grafico: 'Valor'; Somar: 'Estoque,Custo,Valor'),
     (Nome: 'Margem por produto'; Grupo: 'Estoque'; Descricao: 'Da menor para a maior margem sobre o preço de venda'; Rotulo: 'Produto'; Grafico: 'Margem %'; Somar: ''),
@@ -107,17 +108,18 @@ begin
     7: Result := SQLRelVendasLoja;
     8: Result := SQLRelVendasMarca;
     9: Result := SQLRelDescontosVendedor;
-    10: Result := 'select nome as "Produto", estoque as "Saldo", minimo as "Minimo", minimo*2-estoque as "Comprar" ' +
+    10: Result := SQLRelFreteMes;
+    11: Result := 'select nome as "Produto", estoque as "Saldo", minimo as "Minimo", minimo*2-estoque as "Comprar" ' +
          'from produtos where estoque < minimo order by 4 desc';
-    11: Result := SQLRelValorEstoque;
-    12: Result := SQLRelMargem;
-    13: Result := SQLRelSemGiro;
-    14: Result := SQLRelCompras;
-    15: Result := SQLRelDevolucoes;
-    16: Result := SQLReceber;
-    17: Result := SQLRelFluxo;
-    18: Result := SQLRelInadimplencia;
-    19: Result := SQLClientes('');
+    12: Result := SQLRelValorEstoque;
+    13: Result := SQLRelMargem;
+    14: Result := SQLRelSemGiro;
+    15: Result := SQLRelCompras;
+    16: Result := SQLRelDevolucoes;
+    17: Result := SQLReceber;
+    18: Result := SQLRelFluxo;
+    19: Result := SQLRelInadimplencia;
+    20: Result := SQLClientes('');
   else
     Result := '';
   end;
@@ -125,8 +127,8 @@ end;
 
 function TipoDaColuna(const Nome: string): TTipoColuna;
 const
-  DINHEIRO = ',Total,Subtotal,Desconto,Receita,Custo,Valor,Preco,Comissao,Limite,Ticket medio,Taxa paga,Entradas,Saidas,';
-  NUMERO = ',Qtd,Pedidos,Compras,Ocorrencias,Estoque,Saldo,Minimo,Comprar,';
+  DINHEIRO = ',Total,Total de frete,Subtotal,Desconto,Receita,Custo,Valor,Preco,Comissao,Limite,Ticket medio,Taxa paga,Entradas,Saidas,';
+  NUMERO = ',Qtd,Pedidos,Pedidos com frete,Compras,Ocorrencias,Estoque,Saldo,Minimo,Comprar,';
 begin
   if Pos(',' + Nome + ',', DINHEIRO) > 0 then Result := tcDinheiro
   else if Pos('%', Nome) > 0 then Result := tcPercentual
@@ -248,6 +250,7 @@ end;
 function LegendaDoTotal(const Coluna: string): string;
 begin
   if Coluna = 'Total' then Result := 'total geral'
+  else if Coluna = 'Total de frete' then Result := 'total de frete'
   else if Coluna = 'Subtotal' then Result := 'subtotal dos pedidos'
   else if Coluna = 'Desconto' then Result := 'em descontos'
   else if Coluna = 'Comissao' then Result := 'em comissões'
