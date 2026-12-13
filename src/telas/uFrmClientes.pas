@@ -18,12 +18,16 @@ type
     pnlRodape: TPanel;
     btnNovo: TPanel;
     btnEditar: TPanel;
+    btnFicha: TPanel;
     btnExcluir: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
     procedure btnNovoClick(Sender: TObject);
     procedure btnEditarClick(Sender: TObject);
+    procedure btnFichaClick(Sender: TObject);
+    procedure BotaoEnter(Sender: TObject);
+    procedure BotaoExit(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -38,7 +42,7 @@ var
 implementation
 
 uses
-  uConexao, uCliente, uFrmClientesCad;
+  uConexao, uCliente, uFrmClientesCad, uFrmFichaCliente;
 
 {$R *.lfm}
 
@@ -66,6 +70,32 @@ begin
     AbrirCadastro(IdSelecionado);
 end;
 
+procedure TFrmClientes.btnFichaClick(Sender: TObject);
+var
+  Id: Integer;
+begin
+  Id := IdSelecionado;
+  if Id = 0 then
+  begin
+    ShowMessage('Selecione um registro na lista.');
+    Exit;
+  end;
+  FrmFichaCliente.FId := Id;
+  FrmFichaCliente.PopupMode := pmExplicit;
+  FrmFichaCliente.PopupParent := Self;
+  FrmFichaCliente.ShowModal;
+end;
+
+procedure TFrmClientes.BotaoEnter(Sender: TObject);
+begin
+  btnFicha.Color := $001ca6ea;
+end;
+
+procedure TFrmClientes.BotaoExit(Sender: TObject);
+begin
+  btnFicha.Color := $00eae7e1;
+end;
+
 procedure TFrmClientes.btnExcluirClick(Sender: TObject);
 begin
   if IdSelecionado = 0 then
@@ -87,7 +117,12 @@ end;
 procedure TFrmClientes.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if Key = VK_ESCAPE then
-    Close;
+    Close
+  else if (Key = VK_RETURN) and ((ActiveControl = grd) or (ActiveControl = btnFicha)) then
+  begin
+    Key := 0;
+    btnFichaClick(nil);
+  end;
 end;
 
 function TFrmClientes.IdSelecionado: Integer;

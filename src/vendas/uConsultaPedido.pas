@@ -8,6 +8,7 @@ uses
   SysUtils;
 
 function SQLPedidos(const Filtro, DataInicial, DataFinal: string): string;
+function SQLPedidosCliente(ClienteId: Integer): string;
 function SQLItensPedido(Id: Integer): string;
 procedure CancelarPedido(Id: Integer);
 
@@ -25,6 +26,12 @@ begin
   if DataFinal <> '' then
     Result := Result + ' and p.data <= ' + QuotedStr(DataFinal);
   Result := Result + ' order by p.id desc';
+end;
+
+function SQLPedidosCliente(ClienteId: Integer): string;
+begin
+  Result := 'select id as "Número", data as "Data", total as "Total", status as "Status" ' +
+    'from pedidos where cliente_id=' + IntToStr(ClienteId) + ' order by id desc';
 end;
 
 function SQLItensPedido(Id: Integer): string;
