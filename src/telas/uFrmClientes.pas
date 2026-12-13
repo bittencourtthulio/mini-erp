@@ -129,16 +129,30 @@ begin
     TPanel(Sender).Color := $00eae7e1;
 end;
 
-procedure TFrmClientes.btnExcluirClick(Sender: TObject);
+function PodeExcluirCliente(Id: Integer): Boolean;
 begin
-  if IdSelecionado = 0 then
+  Result := Valor('select exists(select 1 from pedidos where cliente_id=' + IntToStr(Id) + ')') = '0';
+  if not Result then
+    ShowMessage('Este cliente tem pedidos e não pode ser excluído.');
+end;
+
+procedure TFrmClientes.btnExcluirClick(Sender: TObject);
+var
+  Id: Integer;
+begin
+  Id := IdSelecionado;
+  if Id = 0 then
   begin
     ShowMessage('Selecione um registro na lista.');
     Exit;
   end;
+  if not PodeExcluirCliente(Id) then
+    Exit;
   if MessageDlg('Excluir', 'Excluir este cliente?', mtConfirmation, [mbYes, mbNo], 0) <> mrYes then
     Exit;
-  ExcluirCliente(IdSelecionado);
+  if not PodeExcluirCliente(Id) then
+    Exit;
+  ExcluirCliente(Id);
   btnBuscarClick(nil);
 end;
 

@@ -50,6 +50,7 @@ procedure TFrmProduto.FormShow(Sender: TObject);
 begin
   edtBusca.Text := '';
   btnBuscarClick(nil);
+  if edtBusca.CanFocus then edtBusca.SetFocus;
 end;
 
 procedure TFrmProduto.btnBuscarClick(Sender: TObject);
@@ -89,24 +90,38 @@ end;
 
 procedure TFrmProduto.BotaoEnter(Sender: TObject);
 begin
-  btnFicha.Color := $001ca6ea;
+  if Sender = btnNovo then
+    btnNovo.Color := $00eae7e1
+  else
+    TPanel(Sender).Color := $001ca6ea;
 end;
 
 procedure TFrmProduto.BotaoExit(Sender: TObject);
 begin
-  btnFicha.Color := $00eae7e1;
+  if Sender = btnNovo then
+    btnNovo.Color := $001ca6ea
+  else
+    TPanel(Sender).Color := $00eae7e1;
 end;
 
 procedure TFrmProduto.btnExcluirClick(Sender: TObject);
+var
+  Id: Integer;
 begin
-  if IdSelecionado = 0 then
+  Id := IdSelecionado;
+  if Id = 0 then
   begin
     ShowMessage('Selecione um registro na lista.');
     Exit;
   end;
+  if ProdutoTemMovimento(Id) then
+  begin
+    ShowMessage('Este produto consta em itens de pedido ou em compras e não pode ser excluído.');
+    Exit;
+  end;
   if MessageDlg('Excluir', 'Excluir este produto?', mtConfirmation, [mbYes, mbNo], 0) <> mrYes then
     Exit;
-  ExcluirProduto(IdSelecionado);
+  ExcluirProduto(Id);
   btnBuscarClick(nil);
 end;
 
@@ -118,11 +133,19 @@ end;
 procedure TFrmProduto.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if Key = VK_ESCAPE then
-    Close
-  else if (Key = VK_RETURN) and ((ActiveControl = grd) or (ActiveControl = btnFicha)) then
   begin
     Key := 0;
-    btnFichaClick(nil);
+    Close;
+  end
+  else if Key = VK_RETURN then
+  begin
+    Key := 0;
+    if ActiveControl = edtBusca then
+      btnBuscarClick(edtBusca)
+    else if ActiveControl = grd then
+      btnFichaClick(grd)
+    else if (ActiveControl is TPanel) and Assigned(TPanel(ActiveControl).OnClick) then
+      TPanel(ActiveControl).OnClick(ActiveControl);
   end;
 end;
 

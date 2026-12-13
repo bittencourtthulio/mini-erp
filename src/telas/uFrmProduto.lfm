@@ -71,6 +71,9 @@ object FrmProduto: TFrmProduto
     ParentColor = False
     Cursor = crHandPoint
     OnClick = btnBuscarClick
+    TabStop = True
+    OnEnter = BotaoEnter
+    OnExit = BotaoExit
     Font.Color = $002c261b
     Font.Height = -14
     ParentFont = False
@@ -124,6 +127,9 @@ object FrmProduto: TFrmProduto
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnNovoClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
@@ -141,6 +147,9 @@ object FrmProduto: TFrmProduto
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnEditarClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
@@ -158,6 +167,9 @@ object FrmProduto: TFrmProduto
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnExcluirClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002f40b3
       Font.Height = -14
       ParentFont = False
@@ -195,6 +207,9 @@ object FrmProduto: TFrmProduto
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnVoltarClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
