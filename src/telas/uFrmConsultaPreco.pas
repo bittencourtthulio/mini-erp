@@ -14,12 +14,14 @@ type
     lblResumo: TLabel;
     edtBusca: TEdit;
     btnBuscar: TPanel;
+    btnPromocoes: TPanel;
     grd: TStringGrid;
     pnlRodape: TPanel;
     lblAviso: TLabel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
+    procedure btnPromocoesClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure BotaoEnter(Sender: TObject);
     procedure BotaoExit(Sender: TObject);
@@ -32,7 +34,7 @@ var
 implementation
 
 uses
-  uConexao, uProduto;
+  uConexao, uProduto, uFrmPromocoesHoje;
 
 {$R *.lfm}
 
@@ -58,6 +60,11 @@ begin
   end;
   ActiveControl := edtBusca;
   edtBusca.SelectAll;
+end;
+
+procedure TFrmConsultaPreco.btnPromocoesClick(Sender: TObject);
+begin
+  FrmPromocoesHoje.ShowModal;
 end;
 
 procedure TFrmConsultaPreco.btnVoltarClick(Sender: TObject);
@@ -88,6 +95,8 @@ begin
         Key := 0;
         if ActiveControl = btnVoltar then
           Close
+        else if ActiveControl = btnPromocoes then
+          btnPromocoesClick(nil)
         else
           btnBuscarClick(nil);
       end;

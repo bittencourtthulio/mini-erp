@@ -80,6 +80,26 @@ object FrmConsultaPreco: TFrmConsultaPreco
     Font.Style = [fsBold]
     TabOrder = 2
   end
+  object btnPromocoes: TPanel
+    Left = 502
+    Height = 36
+    Top = 93
+    Width = 254
+    BevelOuter = bvNone
+    Caption = 'Promoções e cupons válidos hoje'
+    Color = $00eae7e1
+    ParentColor = False
+    Cursor = crHandPoint
+    TabStop = True
+    OnEnter = BotaoEnter
+    OnExit = BotaoExit
+    OnClick = btnPromocoesClick
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    Font.Style = [fsBold]
+    TabOrder = 3
+  end
   object grd: TStringGrid
     Left = 28
     Height = 436
@@ -103,7 +123,7 @@ object FrmConsultaPreco: TFrmConsultaPreco
     RowCount = 1
     ScrollBars = ssAutoVertical
     TabStop = True
-    TabOrder = 3
+    TabOrder = 4
   end
   object pnlRodape: TPanel
     Left = 0
@@ -114,7 +134,7 @@ object FrmConsultaPreco: TFrmConsultaPreco
     Caption = ''
     Color = $00ffffff
     ParentColor = False
-    TabOrder = 4
+    TabOrder = 5
     object lblAviso: TLabel
       Left = 28
       Height = 24
