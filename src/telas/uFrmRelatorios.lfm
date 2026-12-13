@@ -1,10 +1,10 @@
 object FrmRelatorios: TFrmRelatorios
   Left = 80
-  Height = 760
+  Height = 732
   Top = 60
   Width = 1240
   Caption = 'Relat'#243'rios'
-  ClientHeight = 760
+  ClientHeight = 732
   ClientWidth = 1240
   BorderStyle = bsDialog
   Color = $00F2F1EE
@@ -12,19 +12,32 @@ object FrmRelatorios: TFrmRelatorios
   OnKeyDown = FormKeyDown
   OnShow = FormShow
   Position = poScreenCenter
-  object pbCatalogo: TPaintBox
+  object pnlCatalogo: TPanel
     Left = 14
-    Height = 660
+    Height = 632
     Top = 12
     Width = 230
-    OnMouseDown = pbCatalogoMouseDown
-    OnPaint = pbCatalogoPaint
-    Cursor = crHandPoint
+    BevelOuter = bvNone
+    Caption = ''
+    ParentColor = True
+    TabOrder = 0
+    TabStop = True
+    OnEnter = ControleEnter
+    OnExit = ControleExit
+    object pbCatalogo: TPaintBox
+      Left = 2
+      Height = 628
+      Top = 2
+      Width = 226
+      OnMouseDown = pbCatalogoMouseDown
+      OnPaint = pbCatalogoPaint
+      Cursor = crHandPoint
+    end
   end
   object sbxFolha: TScrollBox
     Left = 262
-    Height = 664
-    Top = 16
+    Height = 648
+    Top = 10
     Width = 962
     HorzScrollBar.Visible = False
     VertScrollBar.Increment = 30
@@ -32,10 +45,11 @@ object FrmRelatorios: TFrmRelatorios
     BorderStyle = bsNone
     Color = clWhite
     ParentColor = False
-    TabOrder = 0
+    TabOrder = 1
+    TabStop = False
     object pbFolha: TPaintBox
       Left = 0
-      Height = 664
+      Height = 648
       Top = 0
       Width = 944
       OnPaint = pbFolhaPaint
@@ -44,12 +58,12 @@ object FrmRelatorios: TFrmRelatorios
   object pnlRodape: TPanel
     Left = 0
     Height = 64
-    Top = 696
+    Top = 668
     Width = 1240
     BevelOuter = bvNone
     Color = clWhite
     ParentColor = False
-    TabOrder = 1
+    TabOrder = 2
     object btnCSV: TPanel
       Left = 262
       Height = 36
@@ -66,6 +80,9 @@ object FrmRelatorios: TFrmRelatorios
       ParentFont = False
       OnClick = btnCSVClick
       TabOrder = 0
+      TabStop = True
+      OnEnter = ControleEnter
+      OnExit = ControleExit
     end
     object btnVoltar: TPanel
       Left = 1124
@@ -83,6 +100,9 @@ object FrmRelatorios: TFrmRelatorios
       ParentFont = False
       OnClick = btnVoltarClick
       TabOrder = 1
+      TabStop = True
+      OnEnter = ControleEnter
+      OnExit = ControleExit
     end
   end
 end

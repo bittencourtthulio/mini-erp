@@ -9,12 +9,15 @@ uses
 
 type
   TFrmRelatorios = class(TForm)
+    pnlCatalogo: TPanel;
     pbCatalogo: TPaintBox;
     sbxFolha: TScrollBox;
     pbFolha: TPaintBox;
     pnlRodape: TPanel;
     btnCSV: TPanel;
     btnVoltar: TPanel;
+    procedure ControleEnter(Sender: TObject);
+    procedure ControleExit(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure pbCatalogoPaint(Sender: TObject);
@@ -99,6 +102,7 @@ procedure TFrmRelatorios.pbCatalogoMouseDown(Sender: TObject; Button: TMouseButt
 var
   i: Integer;
 begin
+  pnlCatalogo.SetFocus;
   for i := 0 to QuantidadeRelatorios - 1 do
     if (Y >= TopoDoItem(i)) and (Y < TopoDoItem(i) + ALT_ITEM) then
       Abrir(i);
@@ -122,6 +126,17 @@ end;
 procedure TFrmRelatorios.FormShow(Sender: TObject);
 begin
   Abrir(0);
+  ActiveControl := pnlCatalogo;
+end;
+
+procedure TFrmRelatorios.ControleEnter(Sender: TObject);
+begin
+  TPanel(Sender).BevelOuter := bvRaised;
+end;
+
+procedure TFrmRelatorios.ControleExit(Sender: TObject);
+begin
+  TPanel(Sender).BevelOuter := bvNone;
 end;
 
 procedure TFrmRelatorios.btnCSVClick(Sender: TObject);
@@ -141,8 +156,27 @@ end;
 
 procedure TFrmRelatorios.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  if Key = VK_ESCAPE then
-    Close;
+  case Key of
+    VK_ESCAPE: Close;
+    VK_UP, VK_DOWN:
+      begin
+        if not pnlCatalogo.Focused then Exit;
+        if (Key = VK_UP) and (FAtual > 0) then
+          Abrir(FAtual - 1)
+        else if (Key = VK_DOWN) and (FAtual < QuantidadeRelatorios - 1) then
+          Abrir(FAtual + 1);
+      end;
+    VK_RETURN:
+      if btnCSV.Focused then
+        btnCSVClick(btnCSV)
+      else if btnVoltar.Focused then
+        btnVoltarClick(btnVoltar)
+      else
+        Abrir(FAtual);
+  else
+    Exit;
+  end;
+  Key := 0;
 end;
 
 end.
