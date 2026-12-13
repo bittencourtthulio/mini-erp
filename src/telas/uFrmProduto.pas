@@ -18,12 +18,16 @@ type
     pnlRodape: TPanel;
     btnNovo: TPanel;
     btnEditar: TPanel;
+    btnFicha: TPanel;
     btnExcluir: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
     procedure btnNovoClick(Sender: TObject);
     procedure btnEditarClick(Sender: TObject);
+    procedure btnFichaClick(Sender: TObject);
+    procedure BotaoEnter(Sender: TObject);
+    procedure BotaoExit(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -38,7 +42,7 @@ var
 implementation
 
 uses
-  uConexao, uProduto, uFrmProdutoCad;
+  uConexao, uProduto, uFrmProdutoCad, uFrmFichaProduto;
 
 {$R *.lfm}
 
@@ -50,6 +54,7 @@ end;
 
 procedure TFrmProduto.btnBuscarClick(Sender: TObject);
 begin
+  grd.FixedRows := 0;
   PreencherGrade(grd, SQLProduto(edtBusca.Text));
 end;
 
@@ -64,6 +69,32 @@ begin
     ShowMessage('Selecione um registro na lista.')
   else
     AbrirCadastro(IdSelecionado);
+end;
+
+procedure TFrmProduto.btnFichaClick(Sender: TObject);
+var
+  Id: Integer;
+begin
+  Id := IdSelecionado;
+  if Id = 0 then
+  begin
+    ShowMessage('Selecione um registro na lista.');
+    Exit;
+  end;
+  FrmFichaProduto.FId := Id;
+  FrmFichaProduto.PopupMode := pmExplicit;
+  FrmFichaProduto.PopupParent := Self;
+  FrmFichaProduto.ShowModal;
+end;
+
+procedure TFrmProduto.BotaoEnter(Sender: TObject);
+begin
+  btnFicha.Color := $001ca6ea;
+end;
+
+procedure TFrmProduto.BotaoExit(Sender: TObject);
+begin
+  btnFicha.Color := $00eae7e1;
 end;
 
 procedure TFrmProduto.btnExcluirClick(Sender: TObject);
@@ -87,7 +118,12 @@ end;
 procedure TFrmProduto.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if Key = VK_ESCAPE then
-    Close;
+    Close
+  else if (Key = VK_RETURN) and ((ActiveControl = grd) or (ActiveControl = btnFicha)) then
+  begin
+    Key := 0;
+    btnFichaClick(nil);
+  end;
 end;
 
 function TFrmProduto.IdSelecionado: Integer;
