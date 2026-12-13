@@ -42,7 +42,7 @@ var
 implementation
 
 uses
-  uConexao, uCliente, uFrmClientesCad, uFrmFichaCliente;
+  uConexao, uCliente, uValidacao, uFrmClientesCad, uFrmFichaCliente;
 
 {$R *.lfm}
 
@@ -50,11 +50,38 @@ procedure TFrmClientes.FormShow(Sender: TObject);
 begin
   edtBusca.Text := '';
   btnBuscarClick(nil);
+  if edtBusca.CanFocus then edtBusca.SetFocus;
+end;
+
+function SQLBuscaClientes(const Filtro: string): string;
+var
+  Termo, Digitos: string;
+  C: Char;
+begin
+  Termo := Trim(Filtro);
+  Result := 'select id as "Cod", nome as "Nome", documento as "CNPJ", ' +
+    'uf as "UF", tipo as "Tipo", limite as "Limite" from clientes';
+  if Termo <> '' then
+  begin
+    Result := Result + ' where instr(lower(nome), lower(' + QuotedStr(Termo) + ')) > 0';
+    Digitos := SoDigitos(Termo);
+    for C in Termo do
+      if not (C in ['0'..'9', '.', '/', '-', ' ']) then
+      begin
+        Digitos := '';
+        Break;
+      end;
+    if Digitos <> '' then
+      Result := Result +
+        ' or instr(replace(replace(replace(replace(documento, ''.'', ''''), ' +
+        '''/'', ''''), ''-'', ''''), '' '', ''''), ' + QuotedStr(Digitos) + ') > 0';
+  end;
+  Result := Result + ' order by id';
 end;
 
 procedure TFrmClientes.btnBuscarClick(Sender: TObject);
 begin
-  PreencherGrade(grd, SQLClientes(edtBusca.Text));
+  PreencherGrade(grd, SQLBuscaClientes(edtBusca.Text));
 end;
 
 procedure TFrmClientes.btnNovoClick(Sender: TObject);
@@ -88,12 +115,18 @@ end;
 
 procedure TFrmClientes.BotaoEnter(Sender: TObject);
 begin
-  btnFicha.Color := $001ca6ea;
+  if Sender = btnNovo then
+    btnNovo.Color := $00eae7e1
+  else
+    TPanel(Sender).Color := $001ca6ea;
 end;
 
 procedure TFrmClientes.BotaoExit(Sender: TObject);
 begin
-  btnFicha.Color := $00eae7e1;
+  if Sender = btnNovo then
+    btnNovo.Color := $001ca6ea
+  else
+    TPanel(Sender).Color := $00eae7e1;
 end;
 
 procedure TFrmClientes.btnExcluirClick(Sender: TObject);
@@ -117,11 +150,19 @@ end;
 procedure TFrmClientes.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if Key = VK_ESCAPE then
-    Close
-  else if (Key = VK_RETURN) and ((ActiveControl = grd) or (ActiveControl = btnFicha)) then
   begin
     Key := 0;
-    btnFichaClick(nil);
+    Close;
+  end
+  else if Key = VK_RETURN then
+  begin
+    Key := 0;
+    if ActiveControl = edtBusca then
+      btnBuscarClick(edtBusca)
+    else if ActiveControl = grd then
+      btnFichaClick(grd)
+    else if (ActiveControl is TPanel) and Assigned(TPanel(ActiveControl).OnClick) then
+      TPanel(ActiveControl).OnClick(ActiveControl);
   end;
 end;
 
