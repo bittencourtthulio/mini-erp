@@ -34,6 +34,7 @@ type
     pnlCabecalho: TPanel;
     lblPagina: TLabel;
     lblData: TLabel;
+    btnConsultaPreco: TPanel;
     btnNovoPedido: TPanel;
     pnlPainel: TPanel;
     crdVendas: TPanel;
@@ -66,6 +67,7 @@ type
     procedure pbGraficoPaint(Sender: TObject);
     procedure mnuInicioClick(Sender: TObject);
     procedure mnuCaixaClick(Sender: TObject);
+    procedure btnConsultaPrecoClick(Sender: TObject);
     procedure mnuPedidoClick(Sender: TObject);
     procedure mnuPedidosClick(Sender: TObject);
     procedure mnuDevolucoesClick(Sender: TObject);
@@ -90,7 +92,7 @@ var
 implementation
 
 uses
-  uGlobais, uConexao, uFormatacao, uPainel, uFrmFrenteCaixa, uFrmPedido, uFrmPedidos, uFrmDevolucoes, uFrmClientes, uFrmProduto, uFrmFornecedor, uFrmCadastros, uFrmCompras, uFrmEstoque, uFrmFinanceiro, uFrmRelatorios;
+  uGlobais, uConexao, uFormatacao, uPainel, uFrmFrenteCaixa, uFrmPedido, uFrmPedidos, uFrmDevolucoes, uFrmClientes, uFrmProduto, uFrmConsultaPreco, uFrmFornecedor, uFrmCadastros, uFrmCompras, uFrmEstoque, uFrmFinanceiro, uFrmRelatorios;
 
 {$R *.lfm}
 
@@ -113,6 +115,7 @@ begin
   alt := pnlPainel.ClientHeight;
   lblUsuario.Top := pnlLado.ClientHeight - 40;
   btnNovoPedido.Left := pnlCabecalho.ClientWidth - btnNovoPedido.Width - 24;
+  btnConsultaPreco.Left := btnNovoPedido.Left - btnConsultaPreco.Width - 12;
   cartoes[0] := crdVendas; cartoes[1] := crdReceber; cartoes[2] := crdPagar; cartoes[3] := crdEstoque;
   w := (larg - 24 * 2 - 16 * 3) div 4;
   for i := 0 to 3 do
@@ -183,6 +186,11 @@ end;
 procedure TFrmPrincipal.mnuCaixaClick(Sender: TObject);
 begin
   Abrir(FrmFrenteCaixa, mnuCaixa);
+end;
+
+procedure TFrmPrincipal.btnConsultaPrecoClick(Sender: TObject);
+begin
+  Abrir(FrmConsultaPreco, mnuProdutos);
 end;
 
 procedure TFrmPrincipal.mnuPedidoClick(Sender: TObject);

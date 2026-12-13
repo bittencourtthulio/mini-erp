@@ -374,6 +374,23 @@ object FrmPrincipal: TFrmPrincipal
         Font.Height = -13
         ParentFont = False
       end
+      object btnConsultaPreco: TPanel
+        Left = 780
+        Height = 36
+        Top = 21
+        Width = 168
+        BevelOuter = bvNone
+        Caption = 'Consulta de preço'
+        Color = $00eae7e1
+        ParentColor = False
+        Cursor = crHandPoint
+        OnClick = btnConsultaPrecoClick
+        Font.Color = $002c261b
+        Font.Height = -14
+        ParentFont = False
+        Font.Style = [fsBold]
+        TabOrder = 0
+      end
       object btnNovoPedido: TPanel
         Left = 960
         Height = 36

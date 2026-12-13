@@ -8,6 +8,7 @@ uses
   SysUtils, SQLDB;
 
 function SQLProduto(const Filtro: string): string;
+function SQLConsultaPreco(const Filtro: string): string;
 function SalvarProduto(Id: Integer; Anome: string; Apreco: string; Aestoque: string; Aminimo: string; Acusto: string; Acodigo: string; Acategoria_id: string; Amarca_id: string): Boolean;
 procedure ExcluirProduto(Id: Integer);
 
@@ -23,6 +24,17 @@ begin
     'gorias where id=t.categoria_id) as "Categoria", (select nome from marcas where id=t.marca_' +
     'id) as "Marca" from produtos t' +
     ' where t.nome like ' + QuotedStr('%' + Filtro + '%') + ' order by t.id';
+end;
+
+function SQLConsultaPreco(const Filtro: string): string;
+var
+  Termo: string;
+begin
+  Termo := QuotedStr(Trim(Filtro));
+  Result := 'select id as "Cod", nome as "Nome", codigo as "Código de barras", ' +
+    'preco as "Preco", estoque as "Estoque" from produtos ' +
+    'where codigo = ' + Termo + ' or instr(lower(nome), lower(' + Termo + ')) > 0 ' +
+    'order by (codigo = ' + Termo + ') desc, nome, id';
 end;
 
 function SalvarProduto(Id: Integer; Anome: string; Apreco: string; Aestoque: string; Aminimo: string; Acusto: string; Acodigo: string; Acategoria_id: string; Amarca_id: string): Boolean;
