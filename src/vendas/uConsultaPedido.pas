@@ -7,7 +7,7 @@ interface
 uses
   SysUtils;
 
-function SQLPedidos(const Filtro: string): string;
+function SQLPedidos(const Filtro, DataInicial, DataFinal: string): string;
 function SQLItensPedido(Id: Integer): string;
 procedure CancelarPedido(Id: Integer);
 
@@ -16,10 +16,15 @@ implementation
 uses
   uConexao;
 
-function SQLPedidos(const Filtro: string): string;
+function SQLPedidos(const Filtro, DataInicial, DataFinal: string): string;
 begin
   Result := 'select p.id as "Cod", c.nome as "Cliente", p.data as "Data", p.total as "Total", p.status as "Status" ' +
-    'from pedidos p join clientes c on c.id=p.cliente_id where c.nome like ''%' + Filtro + '%'' order by p.id desc';
+    'from pedidos p join clientes c on c.id=p.cliente_id where c.nome like ' + QuotedStr('%' + Filtro + '%');
+  if DataInicial <> '' then
+    Result := Result + ' and p.data >= ' + QuotedStr(DataInicial);
+  if DataFinal <> '' then
+    Result := Result + ' and p.data <= ' + QuotedStr(DataFinal);
+  Result := Result + ' order by p.id desc';
 end;
 
 function SQLItensPedido(Id: Integer): string;
