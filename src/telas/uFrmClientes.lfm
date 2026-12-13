@@ -41,7 +41,7 @@ object FrmClientes: TFrmClientes
       Top = 48
       Width = 984
       AutoSize = False
-      Caption = 'Quem compra na loja. Dois cliques para editar. Enter na lista para abrir a ficha.'
+      Caption = 'Busque por nome ou CNPJ. Dois cliques para editar. Enter na lista para abrir a ficha.'
       Transparent = True
       Font.Color = $007d7566
       Font.Height = -13
@@ -71,6 +71,9 @@ object FrmClientes: TFrmClientes
     ParentColor = False
     Cursor = crHandPoint
     OnClick = btnBuscarClick
+    TabStop = True
+    OnEnter = BotaoEnter
+    OnExit = BotaoExit
     Font.Color = $002c261b
     Font.Height = -14
     ParentFont = False
@@ -124,6 +127,9 @@ object FrmClientes: TFrmClientes
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnNovoClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
@@ -141,6 +147,9 @@ object FrmClientes: TFrmClientes
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnEditarClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
@@ -158,6 +167,9 @@ object FrmClientes: TFrmClientes
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnExcluirClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002f40b3
       Font.Height = -14
       ParentFont = False
@@ -195,6 +207,9 @@ object FrmClientes: TFrmClientes
       ParentColor = False
       Cursor = crHandPoint
       OnClick = btnVoltarClick
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
       Font.Color = $002c261b
       Font.Height = -14
       ParentFont = False
