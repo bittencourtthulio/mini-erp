@@ -227,6 +227,7 @@ procedure TFrmFrenteCaixa.btnFinalizarClick(Sender: TObject);
 var
   Troco: Int64;
   TotalAnterior: Double;
+  Arquivo: string;
   i: Integer; itens: array of Integer; qtds: array of Double;
 begin
   if grd.RowCount < 2 then
@@ -269,6 +270,19 @@ begin
     IntToStr(IdDoCombo(cboVendedor)) + ' where id=' + IntToStr(gPedidoAtual));
   btnLimparClick(nil);
   lblDesc.Caption := 'Venda ' + IntToStr(gPedidoAtual) + ' registrada';
+  if MessageDlg('Recibo de venda', lblDesc.Caption + '.' + LineEnding +
+    'Gerar recibo não fiscal em texto na pasta de dados?',
+    mtConfirmation, [mbOK, mbCancel], 0) <> mrOK then Exit;
+  try
+    Arquivo := GerarReciboCaixa(gPedidoAtual);
+  except
+    on E: Exception do
+    begin
+      ShowMessage('Venda registrada. Não foi possível gerar o recibo.' + LineEnding + E.Message);
+      Exit;
+    end;
+  end;
+  ShowMessage('Recibo salvo em ' + Arquivo);
 end;
 
 procedure TFrmFrenteCaixa.btnVoltarClick(Sender: TObject);
