@@ -38,6 +38,8 @@ type
     procedure cboFormaChange(Sender: TObject);
     procedure btnFinalizarClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
+    procedure BotaoEnter(Sender: TObject);
+    procedure BotaoExit(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   end;
 
@@ -141,10 +143,44 @@ begin
   Close;
 end;
 
-procedure TFrmFrenteCaixa.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+procedure TFrmFrenteCaixa.BotaoEnter(Sender: TObject);
 begin
-  if Key = VK_ESCAPE then
-    Close;
+  TPanel(Sender).BevelOuter := bvLowered;
+end;
+
+procedure TFrmFrenteCaixa.BotaoExit(Sender: TObject);
+begin
+  TPanel(Sender).BevelOuter := bvNone;
+end;
+
+procedure TFrmFrenteCaixa.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+var
+  Botao: TPanel;
+begin
+  if Shift <> [] then Exit;
+  case Key of
+    VK_F4: Botao := btnFinalizar;
+    VK_F6: Botao := btnLimpar;
+    VK_ESCAPE: Botao := btnVoltar;
+    VK_DELETE:
+      begin
+        if ActiveControl <> grd then Exit;
+        Botao := btnRemover;
+      end;
+    VK_RETURN:
+      if ActiveControl = edtQtd then
+        Botao := btnAdd
+      else if (ActiveControl = btnAdd) or (ActiveControl = btnFinalizar) or
+              (ActiveControl = btnRemover) or (ActiveControl = btnLimpar) or
+              (ActiveControl = btnVoltar) then
+        Botao := TPanel(ActiveControl)
+      else
+        Exit;
+  else
+    Exit;
+  end;
+  Key := 0;
+  Botao.OnClick(Botao);
 end;
 
 end.
