@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto, uRelPagarFornecedor;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 22;
+  TOTAL_RELATORIOS = 23;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -79,6 +79,7 @@ const
     (Nome: 'Contas a receber'; Grupo: 'Financeiro'; Descricao: 'Títulos em aberto por vencimento'; Rotulo: ''; Grafico: ''; Somar: 'Valor'),
     (Nome: 'Fluxo de caixa previsto'; Grupo: 'Financeiro'; Descricao: 'Entradas e saídas em aberto, dia a dia'; Rotulo: ''; Grafico: ''; Somar: 'Entradas,Saidas'),
     (Nome: 'Títulos vencidos'; Grupo: 'Financeiro'; Descricao: 'O que já deveria ter sido recebido'; Rotulo: 'Cliente'; Grafico: 'Valor'; Somar: 'Valor'),
+    (Nome: 'Contas a pagar por fornecedor'; Grupo: 'Financeiro'; Descricao: 'Contas em aberto, próximo vencimento e valor por fornecedor'; Rotulo: 'Fornecedor'; Grafico: 'Valor'; Somar: 'Contas,Valor'),
     (Nome: 'Carteira de clientes'; Grupo: 'Cadastros'; Descricao: 'Clientes, tipo de desconto e limite de crédito'; Rotulo: 'Nome'; Grafico: 'Limite'; Somar: 'Limite')
   );
 
@@ -121,7 +122,8 @@ begin
     18: Result := SQLReceber;
     19: Result := SQLRelFluxo;
     20: Result := SQLRelInadimplencia;
-    21: Result := SQLClientes('');
+    21: Result := SQLRelPagarFornecedor;
+    22: Result := SQLClientes('');
   else
     Result := '';
   end;
@@ -130,7 +132,7 @@ end;
 function TipoDaColuna(const Nome: string): TTipoColuna;
 const
   DINHEIRO = ',Total,Total de frete,Subtotal,Desconto,Receita,Custo,Valor,Preco,Comissao,Limite,Ticket medio,Taxa paga,Entradas,Saidas,';
-  NUMERO = ',Qtd,Pedidos,Pedidos com frete,Compras,Ocorrencias,Estoque,Saldo,Minimo,Comprar,';
+  NUMERO = ',Qtd,Pedidos,Pedidos com frete,Compras,Contas,Ocorrencias,Estoque,Saldo,Minimo,Comprar,';
 begin
   if Pos(',' + Nome + ',', DINHEIRO) > 0 then Result := tcDinheiro
   else if Pos('%', Nome) > 0 then Result := tcPercentual
