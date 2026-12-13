@@ -26,7 +26,7 @@ object FrmFinanceiro: TFrmFinanceiro
       Left = 28
       Height = 30
       Top = 14
-      Width = 984
+      Width = 740
       AutoSize = False
       Caption = 'Financeiro'
       Transparent = True
@@ -39,13 +39,33 @@ object FrmFinanceiro: TFrmFinanceiro
       Left = 28
       Height = 20
       Top = 48
-      Width = 984
+      Width = 740
       AutoSize = False
       Caption = 'T'#237'tulos a receber e contas a pagar'
       Transparent = True
       Font.Color = $007d7566
       Font.Height = -13
       ParentFont = False
+    end
+    object btnSimulador: TPanel
+      Left = 794
+      Height = 36
+      Top = 21
+      Width = 218
+      BevelOuter = bvNone
+      Caption = 'Simulador de parcelas'
+      Color = $00eae7e1
+      ParentColor = False
+      Cursor = crHandPoint
+      TabStop = True
+      OnEnter = BotaoEnter
+      OnExit = BotaoExit
+      OnClick = btnSimuladorClick
+      Font.Color = $002c261b
+      Font.Height = -14
+      ParentFont = False
+      Font.Style = [fsBold]
+      TabOrder = 0
     end
   end
   object l1: TLabel
