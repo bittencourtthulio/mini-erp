@@ -12,6 +12,7 @@ type
     pnlTopo: TPanel;
     lblTitulo: TLabel;
     lblResumo: TLabel;
+    chkAbaixoMinimo: TCheckBox;
     grd: TStringGrid;
     l1: TLabel;
     edtQtd: TEdit;
@@ -22,14 +23,17 @@ type
     btnPosicao: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
-    procedure grdClick(Sender: TObject);
+    procedure MostrarPosicao(Sender: TObject);
+    procedure BotaoEnter(Sender: TObject);
+    procedure BotaoExit(Sender: TObject);
     procedure btnEntradaClick(Sender: TObject);
     procedure btnInventarioClick(Sender: TObject);
     procedure btnMovClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
-    FId: Integer;
+    FMovimentos: Boolean;
+    function ProdutoSelecionado: Integer;
   end;
 
 var
@@ -44,34 +48,72 @@ uses
 
 procedure TFrmEstoque.FormShow(Sender: TObject);
 begin
-  PreencherGrade(grd, SQLPosicao);
-  FId := 0;
+  MostrarPosicao(nil);
+  ActiveControl := chkAbaixoMinimo;
 end;
 
-procedure TFrmEstoque.grdClick(Sender: TObject);
+procedure TFrmEstoque.MostrarPosicao(Sender: TObject);
 begin
-  if grd.Row > 0 then
-    FId := StrToIntDef(grd.Cells[0, grd.Row], 0);
+  FMovimentos := False;
+  grd.FixedRows := 0;
+  PreencherGrade(grd, SQLPosicao(chkAbaixoMinimo.Checked));
+  if grd.RowCount > 1 then
+  begin
+    grd.Row := 1;
+    lblResumo.Caption := 'Selecione um produto para dar entrada ou ajustar';
+  end
+  else
+    lblResumo.Caption := 'Nenhum produto encontrado.';
+end;
+
+function TFrmEstoque.ProdutoSelecionado: Integer;
+begin
+  Result := 0;
+  if not FMovimentos and (grd.Row > 0) and (grd.Row < grd.RowCount) then
+    Result := StrToIntDef(grd.Cells[0, grd.Row], 0);
 end;
 
 procedure TFrmEstoque.btnEntradaClick(Sender: TObject);
+var
+  Id: Integer;
 begin
-  if FId > 0 then
-    EntradaEstoque(FId, StrToFloatDef(edtQtd.Text, 0));
-  FormShow(nil);
+  Id := ProdutoSelecionado;
+  if Id = 0 then
+    Exit;
+  EntradaEstoque(Id, StrToFloatDef(edtQtd.Text, 0));
+  edtQtd.Clear;
+  MostrarPosicao(nil);
 end;
 
 procedure TFrmEstoque.btnInventarioClick(Sender: TObject);
+var
+  Id: Integer;
+  Qtd: Double;
 begin
-  if FId > 0 then
-    AjustarInventario(FId, StrToFloatDef(edtQtd.Text, 0));
-  FormShow(nil);
+  Id := ProdutoSelecionado;
+  if (Id = 0) or not TryStrToFloat(edtQtd.Text, Qtd) then
+    Exit;
+  AjustarInventario(Id, Qtd);
+  edtQtd.Clear;
+  MostrarPosicao(nil);
 end;
 
 procedure TFrmEstoque.btnMovClick(Sender: TObject);
 begin
+  FMovimentos := True;
+  grd.FixedRows := 0;
   PreencherGrade(grd, SQLMovimentos);
-  FId := 0;
+  lblResumo.Caption := 'Movimentos de estoque';
+end;
+
+procedure TFrmEstoque.BotaoEnter(Sender: TObject);
+begin
+  TPanel(Sender).Font.Style := [fsBold, fsUnderline];
+end;
+
+procedure TFrmEstoque.BotaoExit(Sender: TObject);
+begin
+  TPanel(Sender).Font.Style := [fsBold];
 end;
 
 procedure TFrmEstoque.btnVoltarClick(Sender: TObject);
@@ -82,7 +124,28 @@ end;
 procedure TFrmEstoque.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   if Key = VK_ESCAPE then
+  begin
+    Key := 0;
     Close;
+  end
+  else if Key = VK_RETURN then
+  begin
+    Key := 0;
+    if ActiveControl = chkAbaixoMinimo then
+      MostrarPosicao(nil)
+    else if (ActiveControl = grd) and (ProdutoSelecionado > 0) then
+      edtQtd.SetFocus
+    else if (ActiveControl = edtQtd) or (ActiveControl = btnEntrada) then
+      btnEntradaClick(Sender)
+    else if ActiveControl = btnInventario then
+      btnInventarioClick(Sender)
+    else if ActiveControl = btnMov then
+      btnMovClick(Sender)
+    else if ActiveControl = btnPosicao then
+      MostrarPosicao(nil)
+    else if ActiveControl = btnVoltar then
+      Close;
+  end;
 end;
 
 end.
