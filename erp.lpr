@@ -5,7 +5,7 @@ program erp;
 uses
   {$IFDEF UNIX}cthreads, cwstring,{$ENDIF}
   Interfaces, Forms,
-  uConfig, uAparencia, uFrmPrincipal, uFrmClientes, uFrmClientesCad, uFrmFichaCliente, uFrmPedido, uFrmFinanceiro, uFrmSimuladorParcelas, uFrmAgendaVencimentos, uFrmFechamentoCaixa, uFrmEstoque, uFrmProduto, uFrmFichaProduto, uFrmConsultaPreco, uFrmPromocoesHoje, uFrmProdutoCad, uFrmFornecedor, uFrmFornecedorCad, uFrmFichaFornecedor, uFrmVendedor, uFrmVendedorCad, uFrmTransportadora, uFrmTransportadoraCad, uFrmCategoria, uFrmCategoriaCad, uFrmMarca, uFrmMarcaCad, uFrmUnidadeMedida, uFrmUnidadeMedidaCad, uFrmFormaPagamento, uFrmFormaPagamentoCad, uFrmCondicaoPagamento, uFrmCondicaoPagamentoCad, uFrmCidade, uFrmCidadeCad, uFrmBanco, uFrmBancoCad, uFrmLoja, uFrmLojaCad, uFrmPontoCaixa, uFrmPontoCaixaCad, uFrmFuncionario, uFrmFuncionarioCad, uFrmCentroCusto, uFrmCentroCustoCad, uFrmCampanha, uFrmCampanhaCad, uFrmCupom, uFrmCupomCad, uFrmTabelaPreco, uFrmTabelaPrecoCad, uFrmMotivoDevolucao, uFrmMotivoDevolucaoCad, uFrmContaPagar, uFrmContaPagarCad, uFrmCadastros, uFrmFrenteCaixa, uFrmPedidos, uFrmCompras, uFrmSugestaoCompra, uFrmDevolucoes, uFrmRelatorios;
+  uConfig, uAparencia, uFrmPrincipal, uFrmClientes, uFrmClientesCad, uFrmFichaCliente, uFrmPedido, uFrmFinanceiro, uFrmSimuladorParcelas, uFrmAgendaVencimentos, uFrmFechamentoCaixa, uFrmEstoque, uFrmProduto, uFrmFichaProduto, uFrmConsultaPreco, uFrmPromocoesHoje, uFrmProdutoCad, uFrmFornecedor, uFrmFornecedorCad, uFrmFichaFornecedor, uFrmVendedor, uFrmVendedorCad, uFrmTransportadora, uFrmTransportadoraCad, uFrmCategoria, uFrmCategoriaCad, uFrmMarca, uFrmMarcaCad, uFrmUnidadeMedida, uFrmUnidadeMedidaCad, uFrmFormaPagamento, uFrmFormaPagamentoCad, uFrmCondicaoPagamento, uFrmCondicaoPagamentoCad, uFrmCidade, uFrmCidadeCad, uFrmBanco, uFrmBancoCad, uFrmLoja, uFrmLojaCad, uFrmPontoCaixa, uFrmPontoCaixaCad, uFrmSituacaoCaixas, uFrmFuncionario, uFrmFuncionarioCad, uFrmCentroCusto, uFrmCentroCustoCad, uFrmCampanha, uFrmCampanhaCad, uFrmCupom, uFrmCupomCad, uFrmTabelaPreco, uFrmTabelaPrecoCad, uFrmMotivoDevolucao, uFrmMotivoDevolucaoCad, uFrmContaPagar, uFrmContaPagarCad, uFrmCadastros, uFrmFrenteCaixa, uFrmPedidos, uFrmCompras, uFrmSugestaoCompra, uFrmDevolucoes, uFrmRelatorios;
 
 begin
   Application.Initialize;
@@ -50,6 +50,7 @@ begin
   Application.CreateForm(TFrmLojaCad, FrmLojaCad);
   Application.CreateForm(TFrmPontoCaixa, FrmPontoCaixa);
   Application.CreateForm(TFrmPontoCaixaCad, FrmPontoCaixaCad);
+  Application.CreateForm(TFrmSituacaoCaixas, FrmSituacaoCaixas);
   Application.CreateForm(TFrmFuncionario, FrmFuncionario);
   Application.CreateForm(TFrmFuncionarioCad, FrmFuncionarioCad);
   Application.CreateForm(TFrmCentroCusto, FrmCentroCusto);

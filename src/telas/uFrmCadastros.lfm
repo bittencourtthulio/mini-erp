@@ -337,6 +337,26 @@ object FrmCadastros: TFrmCadastros
     Font.Style = [fsBold]
     TabOrder = 17
   end
+  object btnSituacaoCaixas: TPanel
+    Left = 696
+    Height = 36
+    Top = 374
+    Width = 316
+    BevelOuter = bvNone
+    Caption = 'Situa'#231#227'o dos caixas por loja'
+    Color = $00eae7e1
+    ParentColor = False
+    Cursor = crHandPoint
+    OnClick = btnSituacaoCaixasClick
+    Font.Color = $002c261b
+    Font.Height = -14
+    ParentFont = False
+    Font.Style = [fsBold]
+    TabStop = True
+    OnEnter = btnSituacaoCaixasEnter
+    OnExit = btnSituacaoCaixasExit
+    TabOrder = 18
+  end
   object pnlRodape: TPanel
     Left = 0
     Height = 68
@@ -346,7 +366,7 @@ object FrmCadastros: TFrmCadastros
     Caption = ''
     Color = $00ffffff
     ParentColor = False
-    TabOrder = 18
+    TabOrder = 19
     object btnVoltar: TPanel
       Left = 912
       Height = 36

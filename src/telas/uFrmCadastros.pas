@@ -29,6 +29,7 @@ type
     btnCupom: TPanel;
     btnTabelaPreco: TPanel;
     btnMotivoDevolucao: TPanel;
+    btnSituacaoCaixas: TPanel;
     pnlRodape: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
@@ -49,6 +50,9 @@ type
     procedure btnCupomClick(Sender: TObject);
     procedure btnTabelaPrecoClick(Sender: TObject);
     procedure btnMotivoDevolucaoClick(Sender: TObject);
+    procedure btnSituacaoCaixasClick(Sender: TObject);
+    procedure btnSituacaoCaixasEnter(Sender: TObject);
+    procedure btnSituacaoCaixasExit(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   end;
@@ -59,7 +63,7 @@ var
 implementation
 
 uses
-  uFrmVendedor, uFrmTransportadora, uFrmCategoria, uFrmMarca, uFrmUnidadeMedida, uFrmFormaPagamento, uFrmCondicaoPagamento, uFrmCidade, uFrmBanco, uFrmLoja, uFrmPontoCaixa, uFrmFuncionario, uFrmCentroCusto, uFrmCampanha, uFrmCupom, uFrmTabelaPreco, uFrmMotivoDevolucao;
+  uFrmVendedor, uFrmTransportadora, uFrmCategoria, uFrmMarca, uFrmUnidadeMedida, uFrmFormaPagamento, uFrmCondicaoPagamento, uFrmCidade, uFrmBanco, uFrmLoja, uFrmPontoCaixa, uFrmFuncionario, uFrmCentroCusto, uFrmCampanha, uFrmCupom, uFrmTabelaPreco, uFrmMotivoDevolucao, uFrmSituacaoCaixas;
 
 {$R *.lfm}
 
@@ -152,6 +156,21 @@ begin
   FrmMotivoDevolucao.ShowModal;
 end;
 
+procedure TFrmCadastros.btnSituacaoCaixasClick(Sender: TObject);
+begin
+  FrmSituacaoCaixas.ShowModal;
+end;
+
+procedure TFrmCadastros.btnSituacaoCaixasEnter(Sender: TObject);
+begin
+  btnSituacaoCaixas.Color := $001ca6ea;
+end;
+
+procedure TFrmCadastros.btnSituacaoCaixasExit(Sender: TObject);
+begin
+  btnSituacaoCaixas.Color := $00eae7e1;
+end;
+
 procedure TFrmCadastros.btnVoltarClick(Sender: TObject);
 begin
   Close;
@@ -159,7 +178,12 @@ end;
 
 procedure TFrmCadastros.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  if Key = VK_ESCAPE then
+  if (Key = VK_RETURN) and btnSituacaoCaixas.Focused then
+  begin
+    Key := 0;
+    btnSituacaoCaixasClick(btnSituacaoCaixas);
+  end
+  else if Key = VK_ESCAPE then
     Close;
 end;
 
