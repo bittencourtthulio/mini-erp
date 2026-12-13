@@ -24,12 +24,14 @@ type
     pnlRodape: TPanel;
     btnCancelar: TPanel;
     btnRepetir: TPanel;
+    btnCSV: TPanel;
     btnVoltar: TPanel;
     procedure FormShow(Sender: TObject);
     procedure btnBuscarClick(Sender: TObject);
     procedure grdClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnRepetirClick(Sender: TObject);
+    procedure btnCSVClick(Sender: TObject);
     procedure btnVoltarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
@@ -46,7 +48,7 @@ var
 implementation
 
 uses
-  uConexao, uConsultaPedido, uFormatacao, uValidacao, uCombos, uFrmPedido;
+  uConexao, uConsultaPedido, uFormatacao, uValidacao, uCombos, uFrmPedido, uExportaCSV;
 
 {$R *.lfm}
 
@@ -196,6 +198,22 @@ begin
     FrmPedido.FormKeyDown(Sender, Key, Shift);
 end;
 
+procedure TFrmPedidos.btnCSVClick(Sender: TObject);
+const
+  Arquivo = 'pedidos.csv';
+begin
+  try
+    ExportarGradeCSV(grd, Arquivo);
+  except
+    on E: Exception do
+    begin
+      ShowMessage('Não foi possível salvar ' + Arquivo + '. ' + E.Message);
+      Exit;
+    end;
+  end;
+  ShowMessage('Arquivo salvo na pasta de dados: ' + Arquivo);
+end;
+
 procedure TFrmPedidos.btnVoltarClick(Sender: TObject);
 begin
   Close;
@@ -216,6 +234,8 @@ begin
           btnCancelarClick(nil)
         else if ActiveControl = btnRepetir then
           btnRepetirClick(nil)
+        else if ActiveControl = btnCSV then
+          btnCSVClick(btnCSV)
         else if ActiveControl = btnVoltar then
           Close
         else
