@@ -47,7 +47,7 @@ uses
   uConexao, uCliente, uContasReceber, uRelVendas, uRelMaisVendidos, uRelVendasMes, uRelVendedor,
   uRelCategoria, uRelPagamento, uRelMargem, uRelSemGiro, uRelValorEstoque, uRelCompras, uRelFluxo,
   uRelInadimplencia, uRelDevolucoes, uRelVendasCliente, uRelVendasLoja, uRelVendasMarca,
-  uRelDescontosVendedor, uRelFreteMes;
+  uRelDescontosVendedor, uRelFreteMes, uRelDevolucoesProduto;
 
 type
   TDefinicao = record
@@ -56,7 +56,7 @@ type
   end;
 
 const
-  TOTAL_RELATORIOS = 21;
+  TOTAL_RELATORIOS = 22;
   DEFINICOES: array[0..TOTAL_RELATORIOS - 1] of TDefinicao = (
     (Nome: 'Conferência de vendas'; Grupo: 'Vendas'; Descricao: 'Total gravado em cada pedido comparado com o recalculado'; Rotulo: ''; Grafico: ''; Somar: ''),
     (Nome: 'Vendas por mês'; Grupo: 'Vendas'; Descricao: 'Pedidos fechados e ticket médio em cada mês'; Rotulo: 'Mes'; Grafico: 'Total'; Somar: 'Pedidos,Total'),
@@ -75,6 +75,7 @@ const
     (Nome: 'Produtos sem giro'; Grupo: 'Estoque'; Descricao: 'Sem venda desde 1º de novembro'; Rotulo: 'Produto'; Grafico: 'Valor'; Somar: 'Estoque,Valor'),
     (Nome: 'Compras por fornecedor'; Grupo: 'Estoque'; Descricao: 'Volume comprado de cada fornecedor'; Rotulo: 'Fornecedor'; Grafico: 'Total'; Somar: 'Compras,Total'),
     (Nome: 'Devoluções por motivo'; Grupo: 'Estoque'; Descricao: 'Por que a mercadoria voltou'; Rotulo: 'Nome'; Grafico: 'Ocorrencias'; Somar: 'Ocorrencias,Qtd'),
+    (Nome: 'Devoluções por produto'; Grupo: 'Estoque'; Descricao: 'Produtos em ordem decrescente de quantidade devolvida'; Rotulo: 'Produto'; Grafico: 'Qtd'; Somar: 'Ocorrencias,Qtd'),
     (Nome: 'Contas a receber'; Grupo: 'Financeiro'; Descricao: 'Títulos em aberto por vencimento'; Rotulo: ''; Grafico: ''; Somar: 'Valor'),
     (Nome: 'Fluxo de caixa previsto'; Grupo: 'Financeiro'; Descricao: 'Entradas e saídas em aberto, dia a dia'; Rotulo: ''; Grafico: ''; Somar: 'Entradas,Saidas'),
     (Nome: 'Títulos vencidos'; Grupo: 'Financeiro'; Descricao: 'O que já deveria ter sido recebido'; Rotulo: 'Cliente'; Grafico: 'Valor'; Somar: 'Valor'),
@@ -116,10 +117,11 @@ begin
     14: Result := SQLRelSemGiro;
     15: Result := SQLRelCompras;
     16: Result := SQLRelDevolucoes;
-    17: Result := SQLReceber;
-    18: Result := SQLRelFluxo;
-    19: Result := SQLRelInadimplencia;
-    20: Result := SQLClientes('');
+    17: Result := SQLRelDevolucoesProduto;
+    18: Result := SQLReceber;
+    19: Result := SQLRelFluxo;
+    20: Result := SQLRelInadimplencia;
+    21: Result := SQLClientes('');
   else
     Result := '';
   end;
