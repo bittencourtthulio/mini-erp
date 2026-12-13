@@ -14,7 +14,7 @@ object FrmRelatorios: TFrmRelatorios
   Position = poScreenCenter
   object pnlCatalogo: TPanel
     Left = 14
-    Height = 632
+    Height = 652
     Top = 12
     Width = 230
     BevelOuter = bvNone
@@ -26,7 +26,7 @@ object FrmRelatorios: TFrmRelatorios
     OnExit = ControleExit
     object pbCatalogo: TPaintBox
       Left = 2
-      Height = 628
+      Height = 648
       Top = 2
       Width = 226
       OnMouseDown = pbCatalogoMouseDown
