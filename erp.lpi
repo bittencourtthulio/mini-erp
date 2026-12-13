@@ -4,7 +4,7 @@
     <Version Value="12"/>
     <General><MainUnit Value="0"/><Title Value="Mini ERP"/><UseAppBundle Value="True"/></General>
     <RequiredPackages Count="2"><Item1><PackageName Value="SQLDBLaz"/></Item1><Item2><PackageName Value="LCL"/></Item2></RequiredPackages>
-    <Units Count="135">
+    <Units Count="136">
       <Unit0><Filename Value="erp.lpr"/><IsPartOfProject Value="True"/></Unit0>
       <Unit1><Filename Value="src/comum/uGlobais.pas"/><IsPartOfProject Value="True"/></Unit1>
       <Unit2><Filename Value="src/comum/uConfig.pas"/><IsPartOfProject Value="True"/></Unit2>
@@ -140,6 +140,7 @@
       <Unit132><Filename Value="src/telas/uFrmFechamentoCaixa.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmFechamentoCaixa"/><ResourceBaseClass Value="Form"/></Unit132>
       <Unit133><Filename Value="src/telas/uFrmSimuladorParcelas.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmSimuladorParcelas"/><ResourceBaseClass Value="Form"/></Unit133>
       <Unit134><Filename Value="src/telas/uFrmPromocoesHoje.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmPromocoesHoje"/><ResourceBaseClass Value="Form"/></Unit134>
+      <Unit135><Filename Value="src/telas/uFrmSituacaoCaixas.pas"/><IsPartOfProject Value="True"/><ComponentName Value="FrmSituacaoCaixas"/><ResourceBaseClass Value="Form"/></Unit135>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
