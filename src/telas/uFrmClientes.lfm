@@ -196,6 +196,19 @@ object FrmClientes: TFrmClientes
       OnExit = BotaoExit
       TabOrder = 3
     end
+    object lblTotal: TLabel
+      Left = 656
+      Height = 20
+      Top = 24
+      Width = 244
+      Alignment = taCenter
+      AutoSize = False
+      Caption = '0 clientes'
+      Transparent = True
+      Font.Color = $002c261b
+      Font.Height = -13
+      ParentFont = False
+    end
     object btnVoltar: TPanel
       Left = 912
       Height = 36

@@ -16,6 +16,7 @@ type
     btnBuscar: TPanel;
     grd: TStringGrid;
     pnlRodape: TPanel;
+    lblTotal: TLabel;
     btnNovo: TPanel;
     btnEditar: TPanel;
     btnFicha: TPanel;
@@ -80,8 +81,16 @@ begin
 end;
 
 procedure TFrmClientes.btnBuscarClick(Sender: TObject);
+var
+  Total: Integer;
 begin
+  grd.FixedRows := 0;
   PreencherGrade(grd, SQLBuscaClientes(edtBusca.Text));
+  Total := grd.RowCount - 1;
+  if Total = 1 then
+    lblTotal.Caption := '1 cliente'
+  else
+    lblTotal.Caption := IntToStr(Total) + ' clientes';
 end;
 
 procedure TFrmClientes.btnNovoClick(Sender: TObject);
