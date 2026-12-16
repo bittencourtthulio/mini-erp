@@ -16,6 +16,7 @@ type
     btnBuscar: TPanel;
     grd: TStringGrid;
     pnlRodape: TPanel;
+    lblTotal: TLabel;
     btnNovo: TPanel;
     btnEditar: TPanel;
     btnFicha: TPanel;
@@ -54,9 +55,16 @@ begin
 end;
 
 procedure TFrmProduto.btnBuscarClick(Sender: TObject);
+var
+  Total: Integer;
 begin
   grd.FixedRows := 0;
   PreencherGrade(grd, SQLProduto(edtBusca.Text));
+  Total := grd.RowCount - 1;
+  if Total = 1 then
+    lblTotal.Caption := '1 produto'
+  else
+    lblTotal.Caption := IntToStr(Total) + ' produtos';
 end;
 
 procedure TFrmProduto.btnNovoClick(Sender: TObject);
